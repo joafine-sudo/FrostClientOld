@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071321">
+<title>Frost Client Old | Legacy Edition</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --blue: #62caff;
+    --ice: #b8eaff;
+    --bg: #071321;
+    --panel: rgba(15, 35, 54, .82);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: #eaf7ff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #123d5c 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, #102d49 0%, transparent 40%);
+    z-index: -2;
+}
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.snow span {
+    position: absolute;
+    top: -20px;
+    color: #b8eaff;
+    opacity: .5;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-label {
+    color: #8caabd;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 85px 25px;
+}
+
+.hero {
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.legacy {
+    display: inline-block;
+    border: 1px solid rgba(98,202,255,.35);
+    background: rgba(98,202,255,.08);
+    color: var(--blue);
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 75px);
+    font-weight: 900;
+    letter-spacing: -4px;
+    background: linear-gradient(120deg, #fff, #8bdcff, #479bdb);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #91aabd;
+    margin-top: 15px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.version {
+    margin-top: 20px;
+    color: #63839a;
+    font-size: 12px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid rgba(125,200,255,.13);
+    border-radius: 18px;
+    padding: 30px;
+    margin-top: 45px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 70px rgba(0,0,0,.25);
+    animation: appear 1.2s ease;
+}
+
+.warning {
+    border-left: 4px solid #ffbd55;
+}
+
+.warning h2 {
+    color: #ffd18b;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.panel p {
+    color: #a9bdcc;
+    line-height: 1.85;
+    font-size: 13px;
+}
+
+.recommend {
+    border-left: 4px solid var(--blue);
+}
+
+.recommend h2 {
+    color: var(--blue);
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.security {
+    border-left: 4px solid #a68aff;
+}
+
+.security h2 {
+    color: #bda9ff;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.download-area {
+    text-align: center;
+    margin-top: 45px;
+}
+
+.download-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #061421;
+    background: linear-gradient(120deg, #a9eaff, #4cbcff);
+    padding: 17px 45px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 14px;
+    transition: .3s;
+    box-shadow: 0 0 30px rgba(70,180,255,.2);
+}
+
+.download-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(70,180,255,.4);
+}
+
+.download-note {
+    color: #718da1;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+.launcher-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 13px 25px;
+    border: 1px solid rgba(98,202,255,.35);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.launcher-btn:hover {
+    background: rgba(98,202,255,.1);
+    transform: translateY(-3px);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    color: #60798b;
+    font-size: 11px;
+    line-height: 2;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    nav { padding: 20px 6%; }
+    .container { padding-top: 60px; }
+    .panel { padding: 22px; }
+    h1 { letter-spacing: -2px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<nav>
+    <div class="logo">❄ FROST<span>CLIENT</span></div>
+    <div class="nav-label">LEGACY SOFTWARE</div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="legacy">LEGACY EDITION</div>
+
+        <h1>Frost Client Old</h1>
+
+        <p class="subtitle">
+            The original Frost Client experience.<br>
+            Preserved for legacy Windows systems.
+        </p>
+
+        <p class="version">
+            LEGACY RELEASE · WINDOWS 7
+        </p>
+    </section>
+
+    <section class="panel warning">
+        <h2>⚠ Important Security Notice</h2>
+
+        <p>
+            This version is only recommended for users who specifically
+            need to run Frost Client on Windows 7.
+        </p>
+
+        <br>
+
+        <p>
+            Please be aware that this is an older software version.
+            Its code and security architecture are not as advanced as
+            those implemented in the modern Frost Launcher.
+        </p>
+
+        <br>
+
+        <p>
+            Since this legacy version can be copied and modified by
+            third parties, anyone could potentially redistribute
+            altered or malicious versions pretending to be the original
+            Frost Client.
+        </p>
+
+        <br>
+
+        <p>
+            Always be careful with unofficial downloads and modified
+            copies. We cannot guarantee the safety or integrity of
+            third-party versions.
+        </p>
+    </section>
+
+    <section class="panel recommend">
+        <h2>❄ Recommended: Frost Launcher</h2>
+
+        <p>
+            If you are using Windows 10, Windows 11 or Linux,
+            we strongly recommend downloading the modern Frost Launcher
+            directly from our official GitHub release page.
+        </p>
+
+        <br>
+
+        <p>
+            The Frost Launcher features a more advanced security
+            architecture, additional protections and stronger
+            safeguards around its source code and modification process.
+        </p>
+
+        <a class="launcher-btn"
+           href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
+           target="_blank"
+           rel="noopener noreferrer">
+            GET FROST LAUNCHER →
+        </a>
+    </section>
+
+    <section class="panel security">
+        <h2>🔒 Security & Code Protection</h2>
+
+        <p>
+            Frost Client Old does not provide the same level of
+            protection as the modern Frost Launcher.
+        </p>
+
+        <br>
+
+        <p>
+            The modern Frost Launcher includes additional safeguards
+            designed to make unauthorized modifications and
+            tampering more difficult.
+        </p>
+
+        <br>
+
+        <p>
+            Unauthorized modifications, redistribution or misuse of
+            protected software may violate applicable licenses,
+            intellectual property rights or other laws, depending
+            on the circumstances and jurisdiction.
+        </p>
+
+        <br>
+
+        <p>
+            Modifying software may also compromise its security,
+            integrity and compatibility.
+        </p>
+    </section>
+
+    <section class="download-area">
+
+        <div class="legacy">WINDOWS 7 LEGACY DOWNLOAD</div>
+
+        <h2 style="margin-bottom:15px">
+            Download Frost Client Old
+        </h2>
+
+        <p class="subtitle">
+            Only download this version if you specifically need
+            the legacy Windows 7 edition.
+        </p>
+
+        <br>
+
+        <a class="download-btn"
+           href="https://www.mediafire.com/file/kyxi0uijd7p6etj/Frost_Client_Setup.exe/file"
+           target="_blank"
+           rel="noopener noreferrer">
+            ↓ DOWNLOAD LEGACY VERSION
+        </a>
+
+        <p class="download-note">
+            External download hosted on MediaFire.<br>
+            Verify the installer before running it.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    ❄ FROST CLIENT OLD · LEGACY EDITION<br>
+    Use the modern Frost Launcher whenever possible.<br>
+    © Frost Project
+</footer>
+
+<script>
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 45; i++) {
+    const flake = document.createElement("span");
+
+    flake.textContent = "❄";
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.fontSize = (8 + Math.random() * 12) + "px";
+    flake.style.animationDuration = (5 + Math.random() * 12) + "s";
+    flake.style.animationDelay = (Math.random() * 10) + "s";
+
+    snow.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
