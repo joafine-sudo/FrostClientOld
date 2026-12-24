@@ -1,24 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070a12">
 <title>Frost Client Old</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
     --bg: #070a12;
     --surface: #0e1523;
-    --surface2: #111c2c;
-    --border: rgba(148,170,210,.12);
+    --border: rgba(148, 170, 210, 0.12);
     --blue: #39aaff;
     --purple: #795bff;
     --text: #f2f5ff;
-    --muted: #91a0b7;
+    --muted: #8b9bb4;
     color-scheme: dark;
 }
 
@@ -28,540 +27,330 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-padding-top: env(safe-area-inset-top, 0px);
-}
-
 body {
-    font-family: Inter, sans-serif;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     overflow-x: hidden;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
-    background:
-        radial-gradient(ellipse at 50% 0%,rgba(50,100,200,.09),transparent 55%),
-        radial-gradient(ellipse at 90% 80%,rgba(100,65,200,.05),transparent 50%);
+    background: radial-gradient(ellipse at 50% 0%, rgba(57, 170, 255, 0.08), transparent 55%);
     pointer-events: none;
-    z-index: -2;
-}
-
-a {
-    color: inherit;
-}
-
-/* BACKGROUND */
-
-#particles {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
     z-index: -1;
 }
 
-.particle {
-    position: absolute;
-    bottom: -10px;
-    width: 3px;
-    height: 3px;
-    background: var(--blue);
-    border-radius: 50%;
-    animation: particleFloat linear infinite;
-    opacity: 0;
-}
-
-@keyframes particleFloat {
-    15% { opacity: .5; }
-    100% {
-        transform: translateY(-110vh);
-        opacity: 0;
-    }
-}
-
-/* NAVIGATION */
-
+/* NAVBAR */
 .navbar {
-    height: 78px;
-    padding: 0 4%;
-    padding-top: env(safe-area-inset-top, 0px);
+    height: 68px;
+    padding: 0 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(7,10,18,.91);
-    backdrop-filter: blur(20px);
+    background: rgba(7, 10, 18, 0.85);
+    backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
     font-weight: 800;
     font-size: 15px;
-    white-space: nowrap;
     text-decoration: none;
-    flex-shrink: 0;
+    color: var(--text);
 }
 
 .brand-icon {
-    width: 37px;
-    height: 37px;
-    border-radius: 11px;
-    background: linear-gradient(135deg,#36baff,#7955ff);
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #36baff, #7955ff);
     display: grid;
     place-items: center;
-    box-shadow: 0 0 25px rgba(65,145,255,.25);
-    flex-shrink: 0;
 }
 
 .brand-icon svg {
-    width: 23px;
-    height: 23px;
+    width: 19px;
+    height: 19px;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 }
 
 .nav-links button {
     border: 0;
     background: transparent;
-    color: #9eacc2;
-    padding: 12px 16px;
-    border-radius: 10px;
+    color: var(--muted);
+    padding: 9px 14px;
+    border-radius: 8px;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 650;
+    font-weight: 600;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: .25s;
-}
-
-.nav-links button svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
+    transition: 0.2s;
 }
 
 .nav-links button:hover {
-    color: white;
-    background: #111b2b;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
 }
 
 .nav-links button.active {
-    color: #62baff;
-    background: #10233a;
+    color: #5cb8ff;
+    background: rgba(57, 170, 255, 0.12);
 }
 
-.nav-links .donate {
+.nav-links .official-btn {
     background: #f6c95c;
     color: #17120a;
-    border-radius: 30px;
+    border-radius: 20px;
     margin-left: 8px;
-    display: inline-flex;
-    align-items: center;
-    white-space: nowrap;
-    text-decoration: none;
-    padding: 11px 18px;
+    padding: 8px 15px;
     font-size: 12px;
-    font-weight: 800;
-    transition: .25s;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
 }
 
-.nav-links .donate:hover {
+.nav-links .official-btn:hover {
     background: #ffda7c;
-    color: #17120a;
-}
-
-.mobile-menu {
-    display: none;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: white;
-    padding: 10px;
-    border-radius: 10px;
-    cursor: pointer;
 }
 
 /* PAGE SYSTEM */
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+}
 
 .page {
     display: none;
-    min-height: calc(100vh - 78px);
-    animation: pageIn .45s ease both;
+    width: 100%;
+    max-width: 680px;
+    animation: fadeIn 0.3s ease;
 }
 
 .page.active {
     display: block;
 }
 
-@keyframes pageIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* COMMON */
-
-.container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 65px 25px;
-}
-
-.page-heading {
-    text-align: center;
-    padding: 65px 20px 55px;
-    border-bottom: 1px solid var(--border);
-}
-
-.page-heading h1 {
-    font-size: clamp(35px,5vw,55px);
-    font-weight: 850;
-    letter-spacing: -2.5px;
-    background: linear-gradient(110deg,#fff,#c8d8ff,#a5a4ff);
-    color: transparent;
-    background-clip: text;
-    -webkit-background-clip: text;
-}
-
-.page-heading p {
-    color: var(--muted);
-    margin-top: 15px;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    background: rgba(55,145,255,.08);
-    border: 1px solid rgba(75,155,255,.2);
-    border-radius: 30px;
-    color: #6bbcff;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-    margin-bottom: 25px;
-}
-
-.gradient-text {
-    background: linear-gradient(100deg,#fff,#b9d1ff,#9a9aff);
-    color: transparent;
-    background-clip: text;
-    -webkit-background-clip: text;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* HOME */
-
 .hero {
-    min-height: 600px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     text-align: center;
-    padding: 80px 20px 50px;
 }
 
-.hero-inner {
-    max-width: 900px;
-    animation: heroIn 1s ease both;
-}
-
-@keyframes heroIn {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-        filter: blur(5px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-    }
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(57, 170, 255, 0.1);
+    border: 1px solid rgba(57, 170, 255, 0.2);
+    color: #6bbcff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
 }
 
 .hero h1 {
-    font-size: clamp(46px,8vw,84px);
-    line-height: 1.12;
-    letter-spacing: -4.5px;
-    font-weight: 900;
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 14px;
 }
 
-.hero-description {
-    max-width: 720px;
-    margin: 25px auto 0;
+.hero p {
     color: var(--muted);
-    font-size: 17px;
-    line-height: 1.9;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto 28px;
 }
 
-.buttons {
+.actions {
     display: flex;
     justify-content: center;
+    gap: 10px;
     flex-wrap: wrap;
-    gap: 13px;
-    margin-top: 35px;
 }
 
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 16px 27px;
-    border-radius: 13px;
-    text-decoration: none;
-    border: 1px solid transparent;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
+    text-decoration: none;
     cursor: pointer;
-    transition: .3s;
-}
-
-.btn svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
+    border: 1px solid transparent;
+    transition: 0.2s;
 }
 
 .btn-primary {
-    color: white;
-    background: linear-gradient(110deg,#32aaff,#8055f5);
-    box-shadow: 0 8px 30px rgba(55,125,255,.2);
+    background: linear-gradient(110deg, #32aaff, #795bff);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
 }
 
 .btn-secondary {
-    background: #101723;
-    border-color: #293a52;
-    color: white;
-}
-
-.btn:hover {
-    transform: translateY(-4px);
-    filter: brightness(1.12);
-    box-shadow: 0 12px 35px rgba(50,140,255,.2);
-}
-
-.platforms {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
-}
-
-.platform {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border: 1px solid var(--border);
-    background: #101723;
-    border-radius: 30px;
-    padding: 10px 15px;
-    color: #aab8cf;
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.platform svg {
-    width: 15px;
-    height: 15px;
-    color: #48b5ff;
-    flex-shrink: 0;
-}
-
-/* CARDS */
-
-.card {
-    padding: 29px;
-    border-radius: 17px;
     background: var(--surface);
-    border: 1px solid var(--border);
-    transition: .35s ease;
-    opacity: 0;
-    transform: translateY(20px);
+    border-color: var(--border);
+    color: var(--text);
 }
 
-.card.visible {
-    opacity: 1;
-    transform: translateY(0);
+.btn-secondary:hover {
+    background: #141e30;
+    transform: translateY(-2px);
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    background: var(--surface2);
-    border-color: rgba(80,165,255,.4);
-    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+/* DOWNLOAD */
+.dl-header {
+    text-align: center;
+    margin-bottom: 24px;
 }
 
-.card-icon {
-    width: 47px;
-    height: 47px;
-    display: grid;
-    place-items: center;
-    border-radius: 13px;
-    background: rgba(55,145,255,.10);
-    color: #56b7ff;
-    margin-bottom: 20px;
-}
-
-.card-icon svg {
-    width: 23px;
-    height: 23px;
-}
-
-.card h3 {
-    font-size: 17px;
-    margin-bottom: 12px;
-}
-
-.card p {
-    font-size: 13.5px;
-    line-height: 1.85;
-    color: #98a8bd;
-}
-
-.card.warning {
-    border-left: 3px solid #e8ad50;
-}
-
-.card.warning .card-icon {
-    background: rgba(255,185,70,.1);
-    color: #ffc96e;
-}
-
-/* LINKS BOX (DISCORD & OFFICIAL SITE) */
-
-.links-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    max-width: 850px;
-    margin: 0 auto 60px;
-}
-
-.home-info-box {
-    border: 1px solid var(--border);
-    background: linear-gradient(120deg,#101c2c,#0c1421);
-    padding: 25px;
-    border-radius: 17px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
-}
-
-.home-info-box h3 {
-    font-size: 16px;
+.dl-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
     margin-bottom: 6px;
 }
 
-.home-info-box p {
+.dl-header p {
     color: var(--muted);
-    font-size: 12.5px;
-    line-height: 1.7;
+    font-size: 14px;
 }
 
-/* DOWNLOAD PAGE */
-
-.download-layout {
-    max-width: 850px;
-    margin: auto;
+/* Clean Windows Card (matches reference) */
+.win-card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    text-decoration: none;
+    color: var(--text);
+    transition: 0.2s;
+    max-width: 440px;
+    margin: 0 auto 18px;
 }
 
-.download-card {
-    padding: 38px;
-    background: linear-gradient(140deg,#111e31,#0c1422);
-    border: 1px solid rgba(70,160,255,.22);
-    border-radius: 20px;
-    transition: .35s;
+.win-card:hover {
+    border-color: rgba(57, 170, 255, 0.45);
+    background: #111a2b;
+    transform: translateY(-2px);
 }
 
-.download-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(70,160,255,.55);
-    box-shadow: 0 20px 55px rgba(0,0,0,.3);
-}
-
-.windows-logo {
-    width: 47px;
-    height: 47px;
-    color: #48baff;
-    margin: 22px 0;
-}
-
-.download-card h2 {
-    font-size: 26px;
-    margin-bottom: 13px;
-}
-
-.download-card p {
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.9;
-}
-
-.release-label {
-    display: inline-block;
-    border-radius: 30px;
-    padding: 7px 12px;
-    background: rgba(255,185,70,.1);
-    border: 1px solid rgba(255,185,70,.2);
-    color: #ffd18b;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid var(--border);
-    background: #080d17;
-    padding: 38px 20px;
-    text-align: center;
-}
-
-.footer-logo {
-    font-size: 16px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: #b9ddff;
+.win-card svg {
+    width: 34px;
+    height: 34px;
+    color: #39aaff;
     margin-bottom: 14px;
 }
 
-footer p {
+.win-card h2 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+}
+
+.win-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.win-meta {
+    display: block;
+    margin-top: 12px;
+    font-size: 11px;
+    color: #6b7b95;
+}
+
+/* Warning & Info Compact Box */
+.info-box {
+    background: rgba(232, 173, 80, 0.06);
+    border: 1px solid rgba(232, 173, 80, 0.2);
+    border-left: 3px solid #e8ad50;
+    border-radius: 12px;
+    padding: 16px 18px;
+    max-width: 440px;
+    margin: 0 auto 18px;
+}
+
+.info-box strong {
+    display: block;
+    color: #ffd18b;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.info-box p {
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.quick-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.quick-links a {
+    color: #5cb8ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.quick-links a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 20px;
+    text-align: center;
     font-size: 11.5px;
-    color: #72839b;
-    line-height: 2.2;
+    color: #66758f;
 }
 
 footer a {
-    color: #69bfff;
+    color: #8bb9ff;
     text-decoration: none;
 }
 
@@ -569,73 +358,12 @@ footer a:hover {
     text-decoration: underline;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:760px) {
-    .links-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media(max-width:650px) {
-    .mobile-menu {
-        display: block;
-    }
-
-    .nav-links {
+@media (max-width: 520px) {
+    .nav-links .official-btn {
         display: none;
-        position: absolute;
-        top: 78px;
-        left: 0;
-        right: 0;
-        padding: 15px;
-        background: #080d17;
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: stretch;
     }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .nav-links button {
-        width: 100%;
-        justify-content: flex-start;
-        padding: 14px;
-    }
-
-    .nav-links .donate {
-        margin: 5px 0 0;
-        justify-content: center;
-    }
-
-    .hero {
-        min-height: 520px;
-    }
-
-    .hero h1 {
-        letter-spacing: -3px;
-    }
-
-    .hero-description {
-        font-size: 14px;
-    }
-
-    .download-card {
-        padding: 25px;
-    }
-
-    .container {
-        padding: 50px 20px;
-    }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
+    .win-card {
+        padding: 22px;
     }
 }
 </style>
@@ -643,15 +371,11 @@ footer a:hover {
 
 <body>
 
-<div id="particles"></div>
-
 <!-- NAVBAR -->
-
 <header class="navbar">
-
-    <a class="brand" href="#home" onclick="navigate('home');return false;">
+    <a class="brand" href="#home" onclick="navigate('home'); return false;">
         <div class="brand-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
                 <path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/>
                 <path d="m9 4 3 2 3-2M9 20l3-2 3 2M4 10l3-1 1-3M20 14l-3 1-1 3M4 14l3 1 1 3M20 10l-3-1-1-3"/>
             </svg>
@@ -659,342 +383,94 @@ footer a:hover {
         Frost Client
     </a>
 
-    <nav class="nav-links" id="navLinks">
-
-        <button data-page="home" class="active">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
-            </svg>
-            Home
-        </button>
-
-        <button data-page="download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <path d="m7 10 5 5 5-5M12 15V3"/>
-            </svg>
-            Download
-        </button>
-
-        <a class="donate" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">
-            Official Website ↗
-        </a>
-
+    <nav class="nav-links">
+        <button data-page="home" class="active">Home</button>
+        <button data-page="download">Download</button>
+        <a class="official-btn" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
     </nav>
-
-    <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-        </svg>
-    </button>
-
 </header>
 
-<!-- HOME PAGE -->
+<!-- CONTENT -->
+<main>
 
-<div class="page active" id="page-home">
-
-    <section class="hero">
-
-        <div class="hero-inner">
-
-            <div class="eyebrow">
-                ❄ OFFICIAL LEGACY RELEASE · 2025
-            </div>
-
-            <h1 class="gradient-text">
-                The Original Frost<br>Client Old.
-            </h1>
-
-            <p class="hero-description">
-                O instalador oficial criado em 2025 (nunca mais atualizado desde então).
-                Desenvolvido apenas para instalar uma versão <strong>Minecraft 1.8.9 Forge</strong> customizada
-                diretamente dentro do launcher do Minecraft para poderes jogar com mods próprios.
+    <!-- HOME PAGE -->
+    <section class="page active" id="page-home">
+        <div class="hero">
+            <div class="badge">LEGACY RELEASE · 2025</div>
+            <h1>Frost Client Old</h1>
+            <p>
+                Official 2025 installer (no longer updated). Installs a custom <strong>Minecraft 1.8.9 Forge</strong> version directly into the Minecraft Launcher so you can play with your own mods.
             </p>
-
-            <div class="buttons">
-
-                <button class="btn btn-primary" onclick="navigate('download')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <path d="m7 10 5 5 5-5M12 15V3"/>
-                    </svg>
-                    Download Windows
-                </button>
-
-                <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">
-                    Source Code (Discord) ↗
-                </a>
-
+            <div class="actions">
+                <button class="btn btn-primary" onclick="navigate('download')">Download</button>
+                <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">Source Code (Discord) ↗</a>
             </div>
-
-            <div class="platforms">
-
-                <span class="platform">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M1 4.5 10 3v8H1zm10 6.5V3l12-2v10zm-10 2h9v8l-9-1.5zm10 0h12v10l-12-2z"/>
-                    </svg>
-                    Windows 7/10/11
-                </span>
-
-                <span class="platform">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m8 3-5 9 5 9h8l5-9-5-9z"/>
-                        <path d="m8 12 4-5 4 5-4 5z"/>
-                    </svg>
-                    Minecraft 1.8.9
-                </span>
-
-                <span class="platform">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>
-                    </svg>
-                    Forge
-                </span>
-
-            </div>
-
         </div>
-
     </section>
 
-    <div style="padding: 0 25px;">
-        <div class="links-grid">
-            <div class="home-info-box">
-                <div>
-                    <h3>Source Code in Discord</h3>
-                    <p>Encontra o código-fonte, suporte e comunidade oficial no nosso servidor do Discord.</p>
-                </div>
-                <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">
-                    Aceder ao Discord ↗
-                </a>
-            </div>
-
-            <div class="home-info-box">
-                <div>
-                    <h3>Official Website</h3>
-                    <p>Visita o site oficial do Frost Client para versões mais recentes e informações do projeto.</p>
-                </div>
-                <a class="btn btn-secondary" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">
-                    eu.frostclient.org ↗
-                </a>
-            </div>
-        </div>
-    </div>
-
-</div>
-
-<!-- DOWNLOAD PAGE -->
-
-<div class="page" id="page-download">
-
-    <div class="page-heading">
-        <div class="eyebrow">OFFICIAL DOWNLOAD</div>
-        <h1>Windows 7/10/11</h1>
-        <p>
-            Instalador oficial legado do Frost Client (2025) para Minecraft 1.8.9 Forge.
-        </p>
-    </div>
-
-    <main class="container">
-
-        <div class="download-layout">
-
-            <div class="download-card">
-
-                <span class="release-label">OFFICIAL RELEASE · 2025 (UNUPDATED)</span>
-
-                <svg class="windows-logo" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M1 4.5 10 3v8H1zm10 6.5V3l12-2v10zm-10 2h9v8l-9-1.5zm10 0h12v10l-12-2z"/>
-                </svg>
-
-                <h2>Windows 7/10/11</h2>
-
-                <p>
-                    Este é o instalador oficial original criado em <strong>2025</strong>, mas <strong>nunca mais foi atualizado</strong> desde então.
-                    Serve apenas para instalar uma versão <strong>Minecraft 1.8.9 Forge customizada</strong> dentro do launcher do Minecraft, permitindo jogar com mods próprios.
-                </p>
-
-                <a class="btn btn-primary"
-                   style="margin-top:26px"
-                   href="https://www.mediafire.com/file/kyxi0uijd7p6etj/Frost_Client_Setup.exe/file"
-                   target="_blank" rel="noopener noreferrer">
-
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <path d="m7 10 5 5 5-5M12 15V3"/>
-                    </svg>
-
-                    Download Frost Client Old (Windows 7/10/11)
-                </a>
-
-                <p style="font-size:11.5px;margin-top:16px">
-                    Download externo alojado no MediaFire.
-                </p>
-
-            </div>
-
-            <div class="card warning" style="margin-top:22px">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 9v4m0 4h.01"/>
-                        <path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0z"/>
-                    </svg>
-                </div>
-                <h3>Aviso de Segurança Importante</h3>
-                <p>
-                    Como esta versão disponibilizada é antiga (2025) e nunca mais recebeu atualizações, é <strong>muito mais fácil criar versões mal-intencionadas</strong> a partir dela.
-                    Ou seja, qualquer pessoa pode pegar no código deste ficheiro, modificá-lo e distribuir cópias maliciosas a fingir que são o Frost Client original.
-                    <br><br>
-                    Faz o download apenas através dos links oficiais listados aqui.
-                </p>
-            </div>
-
-            <div class="links-grid" style="margin-top:22px; margin-bottom:0;">
-                <div class="home-info-box">
-                    <div>
-                        <h3>Source Code in Discord</h3>
-                        <p>https://discord.gg/We6xFMA8uY</p>
-                    </div>
-                    <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">
-                        Abrir Discord ↗
-                    </a>
-                </div>
-
-                <div class="home-info-box">
-                    <div>
-                        <h3>Official Website</h3>
-                        <p>https://eu.frostclient.org</p>
-                    </div>
-                    <a class="btn btn-secondary" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">
-                        Visitar Website ↗
-                    </a>
-                </div>
-            </div>
-
+    <!-- DOWNLOAD PAGE -->
+    <section class="page" id="page-download">
+        <div class="dl-header">
+            <h1>Download</h1>
+            <p>Official legacy installer for Minecraft 1.8.9 Forge.</p>
         </div>
 
-    </main>
+        <a class="win-card" href="https://www.mediafire.com/file/kyxi0uijd7p6etj/Frost_Client_Setup.exe/file" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M1 4.5 10 3v8H1zm10 6.5V3l12-2v10zm-10 2h9v8l-9-1.5zm10 0h12v10l-12-2z"/>
+            </svg>
+            <h2>Windows 7/10/11</h2>
+            <p>Download Frost Client for Windows.</p>
+            <span class="win-meta">Official 2025 release (unupdated) · Hosted on MediaFire ↗</span>
+        </a>
 
-</div>
+        <div class="info-box">
+            <strong>Security Notice</strong>
+            <p>
+                This is the original 2025 installer created to set up a custom 1.8.9 Forge profile. Because it is older and no longer updated, it is much easier for others to copy or modify the code and distribute malicious versions. Only download from the official links below.
+            </p>
+        </div>
+
+        <div class="quick-links">
+            <a href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">Source Code in Discord ↗</a>
+            <span>·</span>
+            <a href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+        </div>
+    </section>
+
+</main>
 
 <!-- FOOTER -->
-
 <footer>
-
-    <div class="footer-logo">❄ FROST CLIENT</div>
-
-    <p>© 2026 FTCloud Company. All rights reserved.</p>
-    <p>
-        Source Code: <a href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">Discord</a> ·
-        Official Website: <a href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">eu.frostclient.org</a>
-    </p>
-    <p>Not affiliated with Mojang or Microsoft</p>
-
+    © 2026 FTCloud Company · Source Code on <a href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">Discord</a> · <a href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">eu.frostclient.org</a>
 </footer>
 
 <script>
-
-/* PAGE NAVIGATION */
-
 const pages = document.querySelectorAll(".page");
 const navButtons = document.querySelectorAll("[data-page]");
-const navLinks = document.getElementById("navLinks");
-const mobileMenu = document.getElementById("mobileMenu");
 
-function navigate(pageName) {
+function navigate(pageName, push = true) {
     const target = document.getElementById("page-" + pageName);
-    if (!target) return;
+    if (!target) {
+        pageName = "home";
+    }
 
-    pages.forEach(page => page.classList.remove("active"));
-    navButtons.forEach(button => {
-        button.classList.toggle("active", button.dataset.page === pageName);
-    });
+    pages.forEach(p => p.classList.remove("active"));
+    navButtons.forEach(b => b.classList.toggle("active", b.dataset.page === pageName));
 
-    target.classList.add("active");
-    navLinks.classList.remove("open");
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    history.pushState({ page: pageName }, "", "#" + pageName);
-    observeCards();
+    document.getElementById("page-" + pageName).classList.add("active");
+    if (push) history.pushState({ page: pageName }, "", "#" + pageName);
 }
 
-navButtons.forEach(button => {
-    button.addEventListener("click", () => navigate(button.dataset.page));
+navButtons.forEach(btn => {
+    btn.addEventListener("click", () => navigate(btn.dataset.page));
 });
 
 window.addEventListener("popstate", () => {
-    const page = location.hash.replace("#", "") || "home";
-    navigateWithoutHistory(page);
+    navigate(location.hash.replace("#", "") || "home", false);
 });
 
-function navigateWithoutHistory(pageName) {
-    const target = document.getElementById("page-" + pageName);
-    if (!target) {
-        navigateWithoutHistory("home");
-        return;
-    }
-
-    pages.forEach(page => page.classList.remove("active"));
-    navButtons.forEach(button => {
-        button.classList.toggle("active", button.dataset.page === pageName);
-    });
-
-    target.classList.add("active");
-    window.scrollTo(0, 0);
-    observeCards();
-}
-
-const initialPage = location.hash.replace("#", "") || "home";
-navigateWithoutHistory(initialPage);
-
-/* MOBILE MENU */
-
-mobileMenu.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-});
-
-document.addEventListener("click", (e) => {
-    if (!navLinks.classList.contains("open")) return;
-    if (navLinks.contains(e.target) || mobileMenu.contains(e.target)) return;
-    navLinks.classList.remove("open");
-});
-
-/* PARTICLES */
-
-const particles = document.getElementById("particles");
-for (let i = 0; i < 45; i++) {
-    const particle = document.createElement("span");
-    particle.className = "particle";
-    particle.style.left = Math.random() * 100 + "%";
-    particle.style.animationDuration = (7 + Math.random() * 13) + "s";
-    particle.style.animationDelay = (Math.random() * 12) + "s";
-    particles.appendChild(particle);
-}
-
-/* CARD REVEAL */
-
-let cardObserver;
-function observeCards() {
-    if (cardObserver) cardObserver.disconnect();
-
-    cardObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                cardObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll(".page.active .card").forEach(card => {
-        card.classList.remove("visible");
-        cardObserver.observe(card);
-    });
-}
-
-observeCards();
-
+navigate(location.hash.replace("#", "") || "home", false);
 </script>
 
 </body>
