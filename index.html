@@ -4,18 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071321">
+<meta name="theme-color" content="#050811">
 
-<title>Frost Client Old | Official Legacy Release</title>
+<title>Frost Client Old | Legacy Edition</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
 :root {
-    --blue: #62caff;
-    --ice: #c5edff;
-    --bg: #071321;
-    --panel: rgba(15,35,54,.85);
+    --bg: #050811;
+    --panel: #0e1625;
+    --panel-hover: #121e30;
+    --blue: #39aaff;
+    --purple: #7955ff;
+    --text: #f0f3ff;
+    --muted: #91a0b7;
+    --border: rgba(130,160,210,.13);
 }
 
 * {
@@ -29,291 +34,572 @@ html {
 }
 
 body {
-    font-family: Inter, sans-serif;
+    font-family: 'Inter', sans-serif;
     background: var(--bg);
-    color: #eaf7ff;
-    min-height: 100vh;
+    color: var(--text);
     overflow-x: hidden;
 }
+
+/* BACKGROUND */
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(circle at 20% 20%, #123d5c, transparent 40%),
-        radial-gradient(circle at 80% 80%, #102d49, transparent 40%);
+        radial-gradient(ellipse at 50% 0%, rgba(35,90,170,.10), transparent 55%),
+        radial-gradient(ellipse at 90% 50%, rgba(85,55,180,.06), transparent 50%);
+    pointer-events: none;
     z-index: -2;
 }
 
-.snow {
+#particles {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: -1;
+    overflow: hidden;
 }
 
-.snow span {
+.particle {
     position: absolute;
-    top: -20px;
-    color: #b8eaff;
-    opacity: .4;
-    animation: snowfall linear infinite;
+    bottom: -20px;
+    width: 3px;
+    height: 3px;
+    background: #64baff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatUp linear infinite;
 }
 
-@keyframes snowfall {
-    to {
-        transform: translateY(110vh) rotate(360deg);
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: .5;
+    }
+    85% {
+        opacity: .3;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
     }
 }
 
-nav {
+/* NAVBAR */
+
+.navbar {
+    height: 82px;
+    padding: 0 4%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 23px 8%;
+    justify-content: space-between;
     border-bottom: 1px solid rgba(255,255,255,.07);
-    backdrop-filter: blur(15px);
+    background: rgba(5,8,17,.88);
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.logo {
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.brand-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
     font-size: 21px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: var(--blue);
+    background: linear-gradient(135deg,#36baff,#7955ff);
+    box-shadow: 0 0 25px rgba(65,145,255,.3);
 }
 
 .nav-links {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    gap: 8px;
 }
 
 .nav-links a {
     text-decoration: none;
-    color: #9ab5c9;
-    font-size: 12px;
-    transition: .3s;
+    color: #a4afc2;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
 }
 
-.nav-links a:hover {
-    color: var(--blue);
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+    background: #101e32;
 }
 
-.container {
-    max-width: 950px;
-    margin: auto;
-    padding: 80px 25px;
+.nav-links a.active {
+    color: #56b9ff;
 }
+
+.nav-donate {
+    background: #f6c95c !important;
+    color: #17120a !important;
+    border-radius: 30px !important;
+    padding: 13px 22px !important;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
 
 .hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    animation: appear 1s ease;
+    padding: 100px 20px;
 }
 
-.legacy {
+.hero-content {
+    max-width: 1050px;
+    animation: heroIn 1s ease both;
+}
+
+.eyebrow {
     display: inline-block;
-    border: 1px solid rgba(98,202,255,.35);
-    background: rgba(98,202,255,.08);
-    color: var(--blue);
-    padding: 8px 17px;
+    color: #69baff;
+    background: rgba(55,145,255,.09);
+    border: 1px solid rgba(75,155,255,.2);
     border-radius: 30px;
+    padding: 9px 16px;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
-h1 {
-    font-size: clamp(42px,8vw,75px);
-    font-weight: 900;
+.hero h1 {
+    font-size: clamp(43px,7vw,82px);
+    line-height: 1.12;
     letter-spacing: -4px;
-    background: linear-gradient(120deg,#fff,#8bdcff,#479bdb);
+    font-weight: 900;
+    background: linear-gradient(100deg,#ffffff 15%,#d4ddff 55%,#a7a5ff 100%);
     -webkit-background-clip: text;
     color: transparent;
 }
 
-.subtitle {
-    color: #91aabd;
-    margin-top: 15px;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-.version {
-    margin-top: 20px;
-    color: #63839a;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.panel {
-    background: var(--panel);
-    border: 1px solid rgba(125,200,255,.13);
-    border-radius: 18px;
-    padding: 30px;
-    margin-top: 30px;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 20px 70px rgba(0,0,0,.2);
-    animation: appear 1s ease;
-}
-
-.panel h2 {
+.hero p {
+    max-width: 780px;
+    margin: 25px auto 0;
+    color: var(--muted);
     font-size: 17px;
-    margin-bottom: 16px;
+    line-height: 1.9;
 }
 
-.panel p {
-    color: #a9bdcc;
-    line-height: 1.85;
-    font-size: 13px;
-}
-
-.warning {
-    border-left: 4px solid #ffbd55;
-}
-
-.warning h2 {
-    color: #ffd18b;
-}
-
-.recommend {
-    border-left: 4px solid var(--blue);
-}
-
-.recommend h2 {
-    color: var(--blue);
-}
-
-.security {
-    border-left: 4px solid #a68aff;
-}
-
-.security h2 {
-    color: #bda9ff;
-}
-
-.info {
-    border-left: 4px solid #55dba7;
-}
-
-.info h2 {
-    color: #75e9b9;
-}
-
-.download-area {
-    text-align: center;
-    margin-top: 55px;
-}
-
-.download-btn {
-    display: inline-block;
-    text-decoration: none;
-    color: #061421;
-    background: linear-gradient(120deg,#a9eaff,#4cbcff);
-    padding: 17px 40px;
-    border-radius: 12px;
-    font-weight: 900;
-    font-size: 13px;
-    transition: .3s;
-    box-shadow: 0 0 30px rgba(70,180,255,.2);
-}
-
-.download-btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 40px rgba(70,180,255,.4);
-}
-
-.secondary-btn {
-    display: inline-block;
-    margin-top: 18px;
-    padding: 13px 25px;
-    border: 1px solid rgba(98,202,255,.35);
-    border-radius: 10px;
-    text-decoration: none;
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 800;
-    transition: .3s;
-}
-
-.secondary-btn:hover {
-    background: rgba(98,202,255,.1);
-    transform: translateY(-3px);
-}
-
-.download-note {
-    color: #718da1;
-    font-size: 11px;
-    margin-top: 15px;
-    line-height: 1.8;
-}
-
-.links {
+.hero-buttons {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 30px;
+    gap: 13px;
+    margin-top: 35px;
 }
 
-.links a {
-    color: #8bcfff;
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 17px 32px;
+    border-radius: 14px;
     text-decoration: none;
-    font-size: 12px;
-    border-bottom: 1px solid rgba(98,202,255,.3);
-    padding-bottom: 4px;
+    font-weight: 800;
+    font-size: 14px;
+    transition: .3s ease;
 }
 
-.links a:hover {
+.btn-primary {
     color: white;
+    background: linear-gradient(110deg,#32aaff,#8055f5);
+    box-shadow: 0 8px 30px rgba(55,125,255,.2);
 }
+
+.btn-secondary {
+    color: white;
+    background: #10141e;
+    border: 1px solid #293a52;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    filter: brightness(1.15);
+}
+
+.platforms {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.platform {
+    background: #10141e;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 30px;
+    padding: 10px 16px;
+    color: #aab8cf;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* SECTIONS */
+
+section.content-section {
+    max-width: 1120px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px,4vw,39px);
+    letter-spacing: -1.5px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* CARDS */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    overflow: hidden;
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    background: var(--panel-hover);
+    border-color: rgba(75,170,255,.4);
+    box-shadow: 0 18px 50px rgba(0,0,0,.25);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    right: -80px;
+    top: -80px;
+    background: rgba(60,140,255,.08);
+    filter: blur(40px);
+    border-radius: 50%;
+    transition: .4s;
+}
+
+.card:hover::before {
+    background: rgba(90,145,255,.2);
+}
+
+.card-icon {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #9aa9bd;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.card.warning {
+    border-left: 3px solid #e8ad50;
+}
+
+.card.warning h3 {
+    color: #ffd18b;
+}
+
+.card.recommended {
+    border-left: 3px solid #40baff;
+}
+
+.card.recommended h3 {
+    color: #69c5ff;
+}
+
+.card.security {
+    border-left: 3px solid #a68aff;
+}
+
+.card.security h3 {
+    color: #bda9ff;
+}
+
+.card.information {
+    border-left: 3px solid #4ed8a3;
+}
+
+.card.information h3 {
+    color: #75e9b9;
+}
+
+.card.full {
+    grid-column: 1 / -1;
+}
+
+/* INLINE LINKS */
+
+.card-link {
+    display: inline-flex;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #66bdff;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.card-link:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+/* DOWNLOAD */
+
+.download-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.download-card {
+    background: linear-gradient(145deg,#101c30,#0c1422);
+    border: 1px solid rgba(80,155,255,.2);
+    border-radius: 22px;
+    padding: 42px;
+    transition: .3s;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+}
+
+.download-card:hover {
+    border-color: rgba(75,170,255,.5);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+
+.download-card h3 {
+    font-size: 24px;
+    margin: 18px 0 12px;
+}
+
+.download-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.windows-icon {
+    color: #49b5ff;
+    font-size: 38px;
+}
+
+.download-card .btn {
+    margin-top: 25px;
+}
+
+/* BADGES */
+
+.badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: rgba(255,184,75,.1);
+    color: #ffc96e;
+    border: 1px solid rgba(255,184,75,.2);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* LINKS */
+
+.project-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.project-links a {
+    color: #a9bbd3;
+    background: #101927;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    text-decoration: none;
+    padding: 13px 19px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.project-links a:hover {
+    color: white;
+    border-color: #48aaff;
+    transform: translateY(-4px);
+}
+
+/* FOOTER */
 
 footer {
-    text-align: center;
-    padding: 30px;
+    margin-top: 70px;
     border-top: 1px solid rgba(255,255,255,.07);
-    color: #60798b;
-    font-size: 11px;
-    line-height: 2;
+    background: #080e19;
+    padding: 40px 20px;
+    text-align: center;
 }
 
-@keyframes appear {
+.footer-logo {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #b9ddff;
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 11px;
+    color: #72839b;
+    line-height: 2.2;
+}
+
+/* ANIMATIONS */
+
+@keyframes heroIn {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(35px);
+        filter: blur(5px);
     }
     to {
         opacity: 1;
         transform: translateY(0);
+        filter: blur(0);
     }
 }
 
-@media(max-width:600px) {
-    nav {
-        padding: 20px 6%;
-    }
+/* RESPONSIVE */
 
+@media(max-width:850px) {
     .nav-links {
-        gap: 12px;
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: #080e19;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .nav-links a {
-        font-size: 10px;
+    .nav-links.open {
+        display: flex;
     }
 
-    .container {
-        padding-top: 55px;
+    .menu-btn {
+        display: block;
+    }
+}
+
+@media(max-width:650px) {
+    .hero {
+        min-height: 520px;
     }
 
-    .panel {
-        padding: 22px;
-    }
-
-    h1 {
+    .hero h1 {
         letter-spacing: -2px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card.full {
+        grid-column: auto;
+    }
+
+    .download-card {
+        padding: 27px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 }
 </style>
@@ -321,244 +607,405 @@ footer {
 
 <body>
 
-<div class="snow" id="snow"></div>
+<div id="particles"></div>
 
-<nav>
-    <div class="logo">❄ FROST<span>CLIENT</span></div>
+<!-- NAVBAR -->
 
-    <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#security">Security</a>
-        <a href="#download">Download</a>
-    </div>
-</nav>
+<header class="navbar">
 
-<main class="container">
+    <a href="#" class="brand" style="text-decoration:none;color:white">
+        <div class="brand-icon">❄</div>
+        Frost Client
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#" class="active">⌂ Home</a>
+        <a href="#about">ⓘ About</a>
+        <a href="#security">♧ Security</a>
+        <a href="#download">↓ Download</a>
+        <a href="#links">〈〉 Source Code</a>
+        <a href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">Official Website</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+</header>
+
+<!-- HERO -->
+
+<main>
 
 <section class="hero">
-    <div class="legacy">OFFICIAL LEGACY RELEASE</div>
 
-    <h1>Frost Client Old</h1>
+    <div class="hero-content">
 
-    <p class="subtitle">
-        The original Frost Client installer from 2025.<br>
-        A legacy experience built for Minecraft 1.8.9 Forge.
-    </p>
+        <div class="eyebrow">
+            ❄ OFFICIAL LEGACY RELEASE · 2025
+        </div>
 
-    <p class="version">
-        RELEASE YEAR: 2025 · MINECRAFT 1.8.9 · FORGE
-    </p>
-</section>
+        <h1>
+            Frost Client<br>
+            Old.
+        </h1>
 
-<section class="panel info" id="about">
-    <h2>❄ About This Version</h2>
+        <p>
+            The original Frost Client legacy installer.
+            Experience customized Minecraft 1.8.9 Forge,
+            with support for custom mods and modifications.
+        </p>
 
-    <p>
-        Frost Client Old is an official legacy installer originally
-        released in 2025. It was designed to install a customized
-        Minecraft 1.8.9 Forge environment directly into the Minecraft
-        Launcher.
-    </p>
+        <div class="hero-buttons">
 
-    <br>
+            <a href="#download" class="btn btn-primary">
+                ↓ Download
+            </a>
 
-    <p>
-        This version allows players to enjoy a customized Minecraft
-        experience with support for custom Frost Client mods and
-        modifications.
-    </p>
+            <a href="#security" class="btn btn-secondary">
+                ◈ Security Notice
+            </a>
 
-    <br>
+        </div>
 
-    <p>
-        The installer has not received updates since its original
-        release in 2025. It remains available for users who need
-        compatibility with older Windows systems, especially Windows 7.
-    </p>
-</section>
+        <div class="platforms">
+            <span class="platform">▣ Windows 7</span>
+            <span class="platform">▣ Windows 10/11</span>
+            <span class="platform">⚒ Minecraft 1.8.9</span>
+            <span class="platform">Forge</span>
+        </div>
 
-<section class="panel warning">
-    <h2>⚠ Important Security Warning</h2>
-
-    <p>
-        This is the original official Frost Client Old release.
-        However, its older and less protected architecture makes
-        it easier for third parties to copy, inspect and modify.
-    </p>
-
-    <br>
-
-    <p>
-        This creates an important security risk: someone could take
-        the original installer, modify its contents and redistribute
-        a malicious version pretending to be the official Frost Client.
-    </p>
-
-    <br>
-
-    <p>
-        These unofficial versions may contain unauthorized changes
-        or potentially harmful code. Always make sure you are using
-        the original download provided through our official project links.
-    </p>
-
-    <br>
-
-    <p>
-        The warning concerns the possibility of malicious third-party
-        copies. It does not mean that the original 2025 installer
-        is itself malicious.
-    </p>
-</section>
-
-<section class="panel recommend">
-    <h2>❄ Recommended: Modern Frost Launcher</h2>
-
-    <p>
-        If you are using Windows 10, Windows 11 or Linux,
-        we strongly recommend downloading the modern Frost Launcher
-        instead of this legacy version.
-    </p>
-
-    <br>
-
-    <p>
-        Frost Launcher uses a more advanced security architecture
-        and additional code protection measures. Its development
-        and modification processes are also subject to additional
-        safeguards.
-    </p>
-
-    <br>
-
-    <p>
-        Unlike the legacy installer, the modern launcher is the
-        recommended platform for users who want a more maintained
-        and protected Frost Client experience.
-    </p>
-
-    <a class="secondary-btn"
-       href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
-       target="_blank"
-       rel="noopener noreferrer">
-        DOWNLOAD MODERN FROST LAUNCHER →
-    </a>
-</section>
-
-<section class="panel security" id="security">
-    <h2>🔒 Code Security & Protection</h2>
-
-    <p>
-        Frost Client Old and Frost Launcher do not have the same
-        level of security and code protection.
-    </p>
-
-    <br>
-
-    <p>
-        The legacy installer has a more accessible structure,
-        meaning that copying and modifying it is considerably easier.
-        This makes it more difficult to prevent unofficial
-        modifications and malicious redistributions.
-    </p>
-
-    <br>
-
-    <p>
-        Frost Launcher incorporates additional security mechanisms
-        designed to protect its software integrity and make
-        unauthorized code modifications more difficult.
-    </p>
-
-    <br>
-
-    <p>
-        Unauthorized modifications, redistribution or misuse of
-        protected software may also have legal consequences depending
-        on applicable laws and the circumstances involved.
-    </p>
-</section>
-
-<section class="download-area" id="download">
-
-    <div class="legacy">OFFICIAL 2025 INSTALLER</div>
-
-    <h2 style="margin-bottom:15px">
-        Get Frost Client Old
-    </h2>
-
-    <p class="subtitle">
-        For users who specifically need the legacy
-        Minecraft 1.8.9 Forge installation.
-    </p>
-
-    <br>
-
-    <a class="download-btn"
-       href="https://www.mediafire.com/file/kyxi0uijd7p6etj/Frost_Client_Setup.exe/file"
-       target="_blank"
-       rel="noopener noreferrer">
-        ↓ DOWNLOAD FROST CLIENT OLD
-    </a>
-
-    <p class="download-note">
-        Official legacy installer · Originally released in 2025<br>
-        External download hosted on MediaFire.
-    </p>
-
-</section>
-
-<section class="panel" style="text-align:center">
-    <h2>🌐 Official Frost Project Links</h2>
-
-    <p>
-        Always use the official project channels to find information,
-        source code and legitimate releases.
-    </p>
-
-    <div class="links">
-        <a href="https://discord.gg/We6xFMA8uY"
-           target="_blank"
-           rel="noopener noreferrer">
-            SOURCE CODE / DISCORD
-        </a>
-
-        <a href="https://eu.frostclient.org"
-           target="_blank"
-           rel="noopener noreferrer">
-            OFFICIAL WEBSITE
-        </a>
-
-        <a href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
-           target="_blank"
-           rel="noopener noreferrer">
-            FROST LAUNCHER
-        </a>
     </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="content-section" id="about">
+
+    <div class="section-heading">
+        <h2>About Frost Client Old</h2>
+        <p>
+            Everything you need to know about this legacy release.
+        </p>
+    </div>
+
+    <div class="card-grid">
+
+        <article class="card information">
+            <div class="card-icon">❄</div>
+            <h3>Official 2025 Installer</h3>
+
+            <p>
+                Frost Client Old is an official installer originally
+                created and released in 2025. It has not received
+                updates since its original release.
+            </p>
+        </article>
+
+        <article class="card information">
+            <div class="card-icon">⚒</div>
+            <h3>Minecraft 1.8.9 Forge</h3>
+
+            <p>
+                Designed to install a customized Minecraft 1.8.9
+                Forge environment directly into the Minecraft
+                Launcher, supporting custom Frost Client mods.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- WARNING -->
+
+<section class="content-section" id="security">
+
+    <div class="section-heading">
+        <h2>Security & Important Notices</h2>
+        <p>
+            Please read the following information before downloading.
+        </p>
+    </div>
+
+    <div class="card-grid">
+
+        <article class="card warning full">
+            <div class="card-icon">⚠️</div>
+            <h3>Important Security Warning</h3>
+
+            <p>
+                This version is officially created by the Frost
+                Project. However, its older architecture and lack
+                of ongoing updates mean that its security and code
+                protection are not as advanced as those of the
+                modern Frost Launcher.
+            </p>
+
+            <br>
+
+            <p>
+                The legacy installer is considerably easier for
+                third parties to copy, inspect and modify.
+                This means that anyone could potentially create
+                altered or malicious versions of this program
+                and distribute them while pretending they are
+                the original Frost Client.
+            </p>
+
+            <br>
+
+            <p>
+                Such unofficial versions may contain harmful
+                modifications, unauthorized code or other
+                security risks.
+            </p>
+
+            <br>
+
+            <p>
+                <strong>
+                    The original 2025 installer is the official
+                    legacy release. This warning concerns
+                    potentially malicious third-party copies,
+                    not an assertion that the original installer
+                    is malicious.
+                </strong>
+            </p>
+        </article>
+
+        <article class="card recommended full">
+            <div class="card-icon">❄</div>
+            <h3>Recommended: Modern Frost Launcher</h3>
+
+            <p>
+                If you are using Windows 10, Windows 11 or Linux,
+                we strongly recommend downloading the modern
+                Frost Launcher directly from our official
+                GitHub releases.
+            </p>
+
+            <br>
+
+            <p>
+                Frost Launcher features a more advanced security
+                architecture, additional code protection measures
+                and safeguards designed to make unauthorized
+                modifications more difficult.
+            </p>
+
+            <br>
+
+            <p>
+                Its code and modification process are subject
+                to additional protections. Unauthorized changes
+                or redistribution may also have legal consequences
+                depending on the applicable laws and circumstances.
+            </p>
+
+            <a class="card-link"
+               href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
+               target="_blank"
+               rel="noopener noreferrer">
+                GET MODERN FROST LAUNCHER →
+            </a>
+        </article>
+
+        <article class="card security">
+            <div class="card-icon">🔒</div>
+            <h3>Legacy Code Protection</h3>
+
+            <p>
+                Frost Client Old has a less protected and more
+                accessible structure. Its code can be copied
+                and modified more easily than the modern launcher.
+            </p>
+        </article>
+
+        <article class="card security">
+            <div class="card-icon">🛡️</div>
+            <h3>Modern Security</h3>
+
+            <p>
+                The modern Frost Launcher has additional
+                safeguards intended to protect software integrity
+                and reduce unauthorized tampering.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- DOWNLOAD -->
+
+<section class="content-section" id="download">
+
+    <div class="section-heading">
+        <h2>Download</h2>
+        <p>
+            Select the legacy Windows installer to continue
+            to the official download.
+        </p>
+    </div>
+
+    <div class="download-container">
+
+        <div class="download-card">
+
+            <div class="badge">
+                OFFICIAL LEGACY RELEASE
+            </div>
+
+            <div class="windows-icon">▣</div>
+
+            <h3>Windows 7/10/11</h3>
+
+            <p>
+                Download the original Frost Client Old installer
+                for Windows.
+
+                <br><br>
+
+                Minecraft 1.8.9 Forge · Custom Frost Mods
+                <br>
+                Originally released in 2025.
+            </p>
+
+            <a class="btn btn-primary"
+               href="https://www.mediafire.com/file/kyxi0uijd7p6etj/Frost_Client_Setup.exe/file"
+               target="_blank"
+               rel="noopener noreferrer">
+                ↓ Download Frost Client Old
+            </a>
+
+            <p style="font-size:11px;margin-top:18px">
+                External download hosted on MediaFire.
+                Verify the installer before running it.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OFFICIAL LINKS -->
+
+<section class="content-section" id="links">
+
+    <div class="section-heading">
+        <h2>Official Project Links</h2>
+
+        <p>
+            Find the official Frost Project community,
+            source code and website.
+        </p>
+
+        <div class="project-links">
+
+            <a href="https://discord.gg/We6xFMA8uY"
+               target="_blank"
+               rel="noopener noreferrer">
+                Discord / Source Code
+            </a>
+
+            <a href="https://eu.frostclient.org"
+               target="_blank"
+               rel="noopener noreferrer">
+                Official Website
+            </a>
+
+            <a href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
+               target="_blank"
+               rel="noopener noreferrer">
+                Modern Frost Launcher
+            </a>
+
+        </div>
+    </div>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-    ❄ FROST CLIENT OLD · OFFICIAL LEGACY EDITION<br>
-    Originally released in 2025 · Minecraft 1.8.9 Forge<br>
-    © Frost Project
+
+    <div class="footer-logo">
+        ❄ FROST CLIENT
+    </div>
+
+    <p>© 2026 FTCloud Company. All rights reserved.</p>
+
+    <p>Created by JoafineCraft123 · Made in Portugal</p>
+
+    <p>Not affiliated with Mojang or Microsoft</p>
+
 </footer>
 
 <script>
-const snow = document.getElementById("snow");
+
+/* PARTICLE ANIMATION */
+
+const particleContainer = document.getElementById("particles");
 
 for (let i = 0; i < 45; i++) {
-    const flake = document.createElement("span");
 
-    flake.textContent = "❄";
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.fontSize = (8 + Math.random() * 12) + "px";
-    flake.style.animationDuration = (5 + Math.random() * 12) + "s";
-    flake.style.animationDelay = (Math.random() * 10) + "s";
+    const particle = document.createElement("div");
 
-    snow.appendChild(flake);
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (7 + Math.random() * 13) + "s";
+    particle.style.animationDelay = (Math.random() * 12) + "s";
+
+    particleContainer.appendChild(particle);
+
 }
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".card, .download-card").forEach((card) => {
+    observer.observe(card);
+});
+
+/* MOBILE NAVIGATION */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+    });
+
+});
+
 </script>
 
 </body>
