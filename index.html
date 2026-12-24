@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<meta name="claude:search" content="Legacy landing page for a Minecraft 1.8.9 Forge mod client called Frost Client. Multi-tab site (Home, About, Download, Security, Source Code, Status) with a dark blue/purple gradient theme, floating particle background, and a Windows installer download link. Resembles a dark-mode SaaS marketing site.">
-<title>Frost Client Old</title>
+<meta name="claude:search" content="Landing page for a Minecraft 1.8.9 Forge mod client called Frost Client. Multi-tab site (Home, About, Mod Software, Download, Security, Source Code, Status, Donate) with a dark blue/purple gradient theme, floating particle background, multi-platform download cards (Windows, Linux, macOS, Android), live Discord/GitHub stat counters and a PayPal donate page. Resembles a dark-mode SaaS marketing site.">
+<title>Frost Client</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -135,6 +135,16 @@ a {
     display: flex;
     align-items: center;
     gap: 5px;
+}
+
+@media(min-width:851px) {
+    .nav-links {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 .nav-links button {
@@ -670,6 +680,199 @@ footer p {
     line-height: 2.2;
 }
 
+/* ABOUT — project info grid (merged from the PHP version) */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto 28px;
+}
+
+.about-stats {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.about-stats strong {
+    display: block;
+    font-size: 17px;
+    color: var(--text);
+}
+
+.about-stats span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.about-fact {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-fact:last-child {
+    border: 0;
+}
+
+.about-fact svg {
+    width: 20px;
+    height: 20px;
+    color: #56b7ff;
+    flex-shrink: 0;
+}
+
+.about-fact small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+@media(max-width:760px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* DOWNLOAD — secondary platform cards (Linux / macOS / Android) */
+
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.platform-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    text-decoration: none;
+    transition: .3s;
+}
+
+.platform-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(80,165,255,.4);
+    background: var(--surface2);
+}
+
+.platform-card svg {
+    width: 26px;
+    height: 26px;
+    color: #56b7ff;
+}
+
+.platform-card h3 {
+    font-size: 15px;
+}
+
+.platform-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@media(max-width:760px) {
+    .platform-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOD SOFTWARE */
+
+.ms-card ul {
+    list-style: none;
+    margin: 14px 0 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.ms-card li {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 5px 0;
+}
+
+.ms-card li strong {
+    color: var(--text);
+}
+
+/* STATUS — live stat cards */
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    max-width: 700px;
+    margin: 0 auto 24px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 24px 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.stat-val {
+    display: block;
+    font-size: clamp(26px,4vw,38px);
+    font-weight: 850;
+}
+
+.stat-lbl {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+@media(max-width:650px) {
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* DONATE */
+
+.btn-donate {
+    color: #17120a;
+    background: linear-gradient(110deg,#ffc93c,#ff9500);
+}
+
+.donate-box {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.donate-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.donate-note svg {
+    width: 14px;
+    height: 14px;
+}
+
 /* RESPONSIVE */
 
 @media(max-width:1050px) {
@@ -801,6 +1004,14 @@ footer p {
             Download
         </button>
 
+        <button data-page="modsoftware">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
+            </svg>
+            Mod Software
+        </button>
+
         <button data-page="security">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
@@ -822,6 +1033,13 @@ footer p {
                 <path d="m7 14 4-4 4 4 6-7"/>
             </svg>
             Status
+        </button>
+
+        <button data-page="donate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>
+            </svg>
+            Donate
         </button>
 
         <!-- FIX: class changed from "nav-donate" to "donate" so the
@@ -939,11 +1157,48 @@ footer p {
 
     <div class="page-heading">
         <div class="eyebrow">ABOUT THE PROJECT</div>
-        <h1>About Frost Client Old</h1>
-        <p>Discover the original legacy installer and its features.</p>
+        <h1>About Frost Client</h1>
+        <p>A short overview of Frost Client and the project behind it.</p>
     </div>
 
     <main class="container">
+
+        <div class="about-grid">
+
+            <article class="card">
+                <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/></svg> Open Source Minecraft Client</div>
+                <h3 style="font-size:24px;margin:14px 0 8px">Frost Client</h3>
+                <p>A Minecraft client project focused on performance, useful mods and a straightforward launcher experience.</p>
+                <div class="about-stats">
+                    <div><strong>900+</strong><span>Players</span></div>
+                    <div><strong>1.8.9</strong><span>Main version</span></div>
+                    <div><strong>2026</strong><span>Website launch</span></div>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></svg> Project Information</div>
+                <div style="margin-top:16px">
+                    <div class="about-fact">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                        <div><small>Created by</small><strong>JoafineCraft123 · Portugal</strong></div>
+                    </div>
+                    <div class="about-fact">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        <div><small>Website hosting</small><strong>Newcastle upon Tyne, England</strong></div>
+                    </div>
+                    <div class="about-fact">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 12 4.5-4.5M22 12l-4.5 4.5M2 12h20M2 12l4.5 4.5M22 12l-4.5-4.5"/></svg>
+                        <div><small>Community highlight</small><strong>Thailand</strong></div>
+                    </div>
+                    <div class="about-fact">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>
+                        <div><small>Official website</small><strong>eu.frostclient.org</strong></div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
 
         <div class="grid">
 
@@ -1017,13 +1272,11 @@ footer p {
 <div class="page" id="page-download">
 
     <div class="page-heading">
-        <div class="eyebrow">OFFICIAL LEGACY DOWNLOAD</div>
-        <!-- FIX: heading previously said "Choose your platform" even though
-             only one (Windows) download is offered. -->
-        <h1>Download for Windows</h1>
+        <div class="eyebrow">OFFICIAL DOWNLOAD</div>
+        <h1>Choose your platform</h1>
         <p>
-            This legacy installer is available for Windows only.
-            Continue below for the official download.
+            The classic installer below is for Windows. Linux, macOS and
+            Android users can grab the modern Frost Launcher instead.
         </p>
     </div>
 
@@ -1086,6 +1339,109 @@ footer p {
                 </p>
             </div>
 
+            <div class="platform-grid">
+
+                <a class="platform-card" href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>
+                    <h3>Linux</h3>
+                    <p>Download the modern Frost Launcher for Linux.</p>
+                </a>
+
+                <a class="platform-card" href="https://eu.frostclient.org/mac/" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.7 12.5c0-2.6 2.1-3.9 2.2-4-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1 1-4 1-.8 0-2.1-1-3.5-1-1.8 0-3.5 1-4.4 2.7-1.9 3.3-.5 8.1 1.3 10.8.9 1.3 2 2.8 3.4 2.7 1.3-.1 1.8-.9 3.4-.9s2.1.9 3.5.8c1.4 0 2.4-1.3 3.3-2.6.6-1 1-1.9 1.5-3.1-3.6-1.4-3.9-5-3.9-5.4Zm-2.9-7.2c.7-.9 1.2-2.1 1.1-3.3-1.1 0-2.4.7-3.1 1.6-.7.8-1.3 2.1-1.1 3.2 1.2.1 2.4-.6 3.1-1.5Z"/></svg>
+                    <h3>macOS</h3>
+                    <p>Get the Frost Launcher build for macOS.</p>
+                </a>
+
+                <a class="platform-card" href="https://eu.frostclient.org/pojav" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+                    <h3>Android (8.0+)</h3>
+                    <p>Play via PojavLauncher on Android 8.0+.</p>
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- MOD SOFTWARE PAGE -->
+
+<div class="page" id="page-modsoftware">
+
+    <div class="page-heading">
+        <div class="eyebrow">DEVELOPMENT</div>
+        <h1>Mod Software &amp; Tools</h1>
+        <p>
+            All the files, loaders and tools used to build and modify
+            Frost Client. Everything you need to create your own version.
+        </p>
+    </div>
+
+    <main class="container">
+
+        <div class="grid">
+
+            <article class="card ms-card">
+                <div class="card-icon" style="color:#e97b3c;background:rgba(233,123,60,.1)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1 1-2.5 2.2-2.5 4.5a2.5 2.5 0 0 0 1 2Z"/><path d="M12 22c4.2 0 7-2.7 7-6.5 0-4-2-6.5-3-8-.2 2-1.5 3-1.5 3C14 7 15 4 12 1c-1 4-2.5 6-4 8-1.5 2-2.5 4.5-2.5 6.5C5.5 19.3 7.8 22 12 22Z"/></svg>
+                </div>
+                <h3>Minecraft Forge 1.8.9</h3>
+                <p>Forge is the mod loader required to run mods on Minecraft 1.8.9. Install this first before adding any mods to your client.</p>
+                <ul>
+                    <li><strong>Type:</strong> Mod Loader</li>
+                    <li><strong>Size:</strong> ~4 MB</li>
+                    <li><strong>Extension:</strong> .jar</li>
+                </ul>
+                <a class="btn btn-secondary" style="width:100%"
+                   href="https://maven.minecraftforge.net/net/minecraftforge/forge/1.8.9-11.15.1.2318-1.8.9/forge-1.8.9-11.15.1.2318-1.8.9-installer.jar"
+                   target="_blank" rel="noopener noreferrer">Download</a>
+            </article>
+
+            <article class="card ms-card">
+                <div class="card-icon" style="color:#7c4dff;background:rgba(124,77,255,.1)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 17-5-5 5-5m8 10 5-5-5-5m-2-7-4 20"/></svg>
+                </div>
+                <h3>Bytecode Viewer 2.13.2</h3>
+                <p>A powerful Java decompiler and bytecode editor. Use it to inspect, edit and recompile the client JAR files.</p>
+                <ul>
+                    <li><strong>Type:</strong> Decompiler / Editor</li>
+                    <li><strong>Size:</strong> ~70 MB</li>
+                    <li><strong>Extension:</strong> .jar</li>
+                </ul>
+                <a class="btn btn-secondary" style="width:100%"
+                   href="https://github.com/Konloch/bytecode-viewer/releases/download/v2.13.2/Bytecode-Viewer-2.13.2.jar"
+                   target="_blank" rel="noopener noreferrer">Download</a>
+            </article>
+
+            <article class="card ms-card">
+                <div class="card-icon" style="color:#00c2ff;background:rgba(0,194,255,.1)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+                </div>
+                <h3>Cloud Client Mod Base</h3>
+                <p>The base source code used to build Frost Client. This is the starting point for creating your own client with custom mods and features.</p>
+                <ul>
+                    <li><strong>Type:</strong> Source Code</li>
+                    <li><strong>Size:</strong> ~24 MB</li>
+                    <li><strong>Extension:</strong> .zip</li>
+                </ul>
+                <a class="btn btn-secondary" style="width:100%"
+                   href="https://github.com/cloudclientdev/cloudclient/archive/refs/heads/develop.zip"
+                   target="_blank" rel="noopener noreferrer">Download</a>
+            </article>
+
+        </div>
+
+        <div class="card full" style="margin-top:20px">
+            <h3>Frost Client Runs on Mod Loaders &amp; Mod Software</h3>
+            <p>Frost Client is built on top of mod loaders (like Forge) and mod software. This means you can add, remove and test mods locally before sharing or using them in your own builds.</p>
+        </div>
+
+        <div class="card warning full" style="margin-top:14px">
+            <h3>Legal Notice: Resale is Prohibited</h3>
+            <p>You are free to study, modify and test the project locally. However, you may NOT resell the project or any modified version of it. Under Portuguese law, unauthorized resale of open-source software can lead to financial compensation of up to $2,265 USD, among other legal consequences.</p>
         </div>
 
     </main>
@@ -1252,7 +1608,40 @@ footer p {
 
     <main class="container">
 
-        <div class="grid">
+        <div class="card full" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+            <div class="card-icon" style="width:60px;height:60px;flex-shrink:0">
+                <svg viewBox="0 0 24 24" fill="currentColor" style="width:30px;height:30px"><path d="M12 .5A11.5 11.5 0 0 0 .5 12.3a11.5 11.5 0 0 0 7.9 11c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-11A11.5 11.5 0 0 0 12 .5z"/></svg>
+            </div>
+            <div style="flex:1;min-width:240px">
+                <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="m8 17-5-5 5-5m8 10 5-5-5-5"/></svg> Open Source</div>
+                <h3 style="font-size:22px;margin:12px 0 8px">Frost Client Launcher Is Open Source</h3>
+                <p style="margin-bottom:18px">Built in the open with zero pay-to-win mechanics. Browse the launcher repository on GitHub to check releases, review commits or send pull requests.</p>
+                <a class="btn btn-primary" href="https://github.com/joafine-sudo/frostapp" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12.3a11.5 11.5 0 0 0 7.9 11c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-11A11.5 11.5 0 0 0 12 .5z"/></svg>
+                    Open GitHub Repository
+                </a>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top:16px">
+            <article class="card">
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <h3>Transparent Code</h3>
+                <p>Inspect the launcher and updater directly on GitHub.</p>
+            </article>
+            <article class="card">
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6a3 3 0 0 0 3 3h3m3-11 3-3-3-3"/></svg></div>
+                <h3>Community Builds</h3>
+                <p>Fork, test locally and contribute improvements.</p>
+            </article>
+            <article class="card">
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg></div>
+                <h3>No Pay-to-Win</h3>
+                <p>Free and open without adware or locked perks.</p>
+            </article>
+        </div>
+
+        <div class="grid" style="margin-top:16px">
 
             <article class="card source-card">
                 <div class="card-icon">
@@ -1314,14 +1703,29 @@ footer p {
 <div class="page" id="page-status">
 
     <div class="page-heading">
-        <div class="eyebrow">LEGACY RELEASE INFORMATION</div>
+        <div class="eyebrow">LIVE STATUS</div>
         <h1>Project Status</h1>
         <p>
-            Information about the original Frost Client Old release.
+            Live release downloads and Discord community counters for Frost Client.
         </p>
     </div>
 
     <main class="container">
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <span class="stat-val" data-live-stat="downloads">—</span>
+                <span class="stat-lbl">Downloads</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-val" data-live-stat="online">—</span>
+                <span class="stat-lbl">Online Players</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-val" data-live-stat="members">—</span>
+                <span class="stat-lbl">Total Members</span>
+            </div>
+        </div>
 
         <div style="text-align:center">
             <div class="status-label">
@@ -1379,6 +1783,39 @@ footer p {
             </a>
         </div>
 
+    </main>
+
+</div>
+
+<!-- DONATE PAGE -->
+
+<div class="page" id="page-donate">
+
+    <div class="page-heading">
+        <div class="eyebrow">OPTIONAL SUPPORT</div>
+        <h1>Donate</h1>
+        <p>Optional contributions to help cover hosting and development tools.</p>
+    </div>
+
+    <main class="container">
+        <div class="card download-card donate-box">
+            <div class="eyebrow" style="color:#ffc96e;background:rgba(255,190,75,.09);border-color:rgba(255,190,75,.2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                Optional Support
+            </div>
+            <h2 style="margin:16px 0 10px">Support Frost Client</h2>
+            <p>If you enjoy Frost Client, you can send a voluntary donation via PayPal. It is completely optional and never required.</p>
+            <a class="btn btn-donate" style="margin-top:20px"
+               href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284"
+               target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 20.5 9 13H6.3c-1 0-1.6-.9-1.3-1.9L7.3 4.6A2.3 2.3 0 0 1 9.6 3h5.2c2.6 0 4.4 2 3.8 4.5l-.3 1.2a4.6 4.6 0 0 1-4.5 3.5h-2l-1 6c-.1.8-.8 1.3-1.6 1.3H8.7c-.8 0-1.4-.6-1.2-1.4Z"/></svg>
+                Donate via PayPal
+            </a>
+            <div class="donate-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                Secure payment via PayPal
+            </div>
+        </div>
     </main>
 
 </div>
@@ -1533,6 +1970,51 @@ function observeCards() {
 }
 
 observeCards();
+
+/* LIVE STATUS STATS (fetched client-side, no server needed) */
+
+(() => {
+    const nodes = {
+        downloads: document.querySelector('[data-live-stat="downloads"]'),
+        online: document.querySelector('[data-live-stat="online"]'),
+        members: document.querySelector('[data-live-stat="members"]')
+    };
+    if (!nodes.downloads && !nodes.online && !nodes.members) return;
+
+    const fmt = n => Number(n).toLocaleString('en-US');
+    const safeJson = async (url) => {
+        const res = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+        if (!res.ok) throw new Error('Unavailable');
+        return res.json();
+    };
+
+    (async () => {
+        try {
+            const release = await safeJson('https://api.github.com/repos/joafine-sudo/frostapp/releases/tags/minecraft');
+            if (Array.isArray(release.assets)) {
+                const total = release.assets.reduce((acc, a) => acc + Math.max(0, Number(a.download_count) || 0), 0);
+                if (nodes.downloads) nodes.downloads.textContent = fmt(total);
+            }
+        } catch (_) {}
+
+        const guildId = '1467758501261611136';
+        const inviteCode = 'We6xFMA8uY';
+        let online = null, members = null;
+        try {
+            const widget = await safeJson('https://discord.com/api/guilds/' + guildId + '/widget.json');
+            if (widget && Number.isFinite(Number(widget.presence_count))) online = Number(widget.presence_count);
+        } catch (_) {}
+        try {
+            const invite = await safeJson('https://discord.com/api/v10/invites/' + inviteCode + '?with_counts=true');
+            if (String(invite?.guild?.id || '') === guildId) {
+                if (online === null && Number.isFinite(Number(invite.approximate_presence_count))) online = Number(invite.approximate_presence_count);
+                if (Number.isFinite(Number(invite.approximate_member_count))) members = Number(invite.approximate_member_count);
+            }
+        } catch (_) {}
+        if (nodes.online && online !== null) nodes.online.textContent = fmt(online);
+        if (nodes.members && members !== null) nodes.members.textContent = fmt(members);
+    })();
+})();
 
 </script>
 
