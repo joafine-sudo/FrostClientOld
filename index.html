@@ -5,16 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071321">
-<title>Frost Client Old | Legacy Edition</title>
+
+<title>Frost Client Old | Official Legacy Release</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
     --blue: #62caff;
-    --ice: #b8eaff;
+    --ice: #c5edff;
     --bg: #071321;
-    --panel: rgba(15, 35, 54, .82);
+    --panel: rgba(15,35,54,.85);
 }
 
 * {
@@ -23,8 +24,12 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: Inter, sans-serif;
     background: var(--bg);
     color: #eaf7ff;
     min-height: 100vh;
@@ -36,8 +41,8 @@ body::before {
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(circle at 20% 20%, #123d5c 0%, transparent 40%),
-        radial-gradient(circle at 80% 80%, #102d49 0%, transparent 40%);
+        radial-gradient(circle at 20% 20%, #123d5c, transparent 40%),
+        radial-gradient(circle at 80% 80%, #102d49, transparent 40%);
     z-index: -2;
 }
 
@@ -52,7 +57,7 @@ body::before {
     position: absolute;
     top: -20px;
     color: #b8eaff;
-    opacity: .5;
+    opacity: .4;
     animation: snowfall linear infinite;
 }
 
@@ -66,7 +71,7 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 8%;
+    padding: 23px 8%;
     border-bottom: 1px solid rgba(255,255,255,.07);
     backdrop-filter: blur(15px);
 }
@@ -81,16 +86,26 @@ nav {
     color: var(--blue);
 }
 
-.nav-label {
-    color: #8caabd;
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #9ab5c9;
     font-size: 12px;
-    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
 }
 
 .container {
     max-width: 950px;
     margin: auto;
-    padding: 85px 25px;
+    padding: 80px 25px;
 }
 
 .hero {
@@ -105,17 +120,17 @@ nav {
     color: var(--blue);
     padding: 8px 17px;
     border-radius: 30px;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
     margin-bottom: 25px;
 }
 
 h1 {
-    font-size: clamp(42px, 8vw, 75px);
+    font-size: clamp(42px,8vw,75px);
     font-weight: 900;
     letter-spacing: -4px;
-    background: linear-gradient(120deg, #fff, #8bdcff, #479bdb);
+    background: linear-gradient(120deg,#fff,#8bdcff,#479bdb);
     -webkit-background-clip: text;
     color: transparent;
 }
@@ -124,13 +139,14 @@ h1 {
     color: #91aabd;
     margin-top: 15px;
     line-height: 1.8;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .version {
     margin-top: 20px;
     color: #63839a;
-    font-size: 12px;
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 
 .panel {
@@ -138,20 +154,15 @@ h1 {
     border: 1px solid rgba(125,200,255,.13);
     border-radius: 18px;
     padding: 30px;
-    margin-top: 45px;
+    margin-top: 30px;
     backdrop-filter: blur(20px);
-    box-shadow: 0 20px 70px rgba(0,0,0,.25);
-    animation: appear 1.2s ease;
+    box-shadow: 0 20px 70px rgba(0,0,0,.2);
+    animation: appear 1s ease;
 }
 
-.warning {
-    border-left: 4px solid #ffbd55;
-}
-
-.warning h2 {
-    color: #ffd18b;
+.panel h2 {
     font-size: 17px;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
 }
 
 .panel p {
@@ -160,14 +171,20 @@ h1 {
     font-size: 13px;
 }
 
+.warning {
+    border-left: 4px solid #ffbd55;
+}
+
+.warning h2 {
+    color: #ffd18b;
+}
+
 .recommend {
     border-left: 4px solid var(--blue);
 }
 
 .recommend h2 {
     color: var(--blue);
-    font-size: 17px;
-    margin-bottom: 15px;
 }
 
 .security {
@@ -176,24 +193,30 @@ h1 {
 
 .security h2 {
     color: #bda9ff;
-    font-size: 17px;
-    margin-bottom: 15px;
+}
+
+.info {
+    border-left: 4px solid #55dba7;
+}
+
+.info h2 {
+    color: #75e9b9;
 }
 
 .download-area {
     text-align: center;
-    margin-top: 45px;
+    margin-top: 55px;
 }
 
 .download-btn {
     display: inline-block;
     text-decoration: none;
     color: #061421;
-    background: linear-gradient(120deg, #a9eaff, #4cbcff);
-    padding: 17px 45px;
+    background: linear-gradient(120deg,#a9eaff,#4cbcff);
+    padding: 17px 40px;
     border-radius: 12px;
     font-weight: 900;
-    font-size: 14px;
+    font-size: 13px;
     transition: .3s;
     box-shadow: 0 0 30px rgba(70,180,255,.2);
 }
@@ -203,13 +226,7 @@ h1 {
     box-shadow: 0 10px 40px rgba(70,180,255,.4);
 }
 
-.download-note {
-    color: #718da1;
-    font-size: 11px;
-    margin-top: 15px;
-}
-
-.launcher-btn {
+.secondary-btn {
     display: inline-block;
     margin-top: 18px;
     padding: 13px 25px;
@@ -222,9 +239,36 @@ h1 {
     transition: .3s;
 }
 
-.launcher-btn:hover {
+.secondary-btn:hover {
     background: rgba(98,202,255,.1);
     transform: translateY(-3px);
+}
+
+.download-note {
+    color: #718da1;
+    font-size: 11px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.links a {
+    color: #8bcfff;
+    text-decoration: none;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(98,202,255,.3);
+    padding-bottom: 4px;
+}
+
+.links a:hover {
+    color: white;
 }
 
 footer {
@@ -248,10 +292,29 @@ footer {
 }
 
 @media(max-width:600px) {
-    nav { padding: 20px 6%; }
-    .container { padding-top: 60px; }
-    .panel { padding: 22px; }
-    h1 { letter-spacing: -2px; }
+    nav {
+        padding: 20px 6%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .container {
+        padding-top: 55px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
 }
 </style>
 </head>
@@ -262,152 +325,223 @@ footer {
 
 <nav>
     <div class="logo">❄ FROST<span>CLIENT</span></div>
-    <div class="nav-label">LEGACY SOFTWARE</div>
+
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#security">Security</a>
+        <a href="#download">Download</a>
+    </div>
 </nav>
 
 <main class="container">
 
-    <section class="hero">
-        <div class="legacy">LEGACY EDITION</div>
+<section class="hero">
+    <div class="legacy">OFFICIAL LEGACY RELEASE</div>
 
-        <h1>Frost Client Old</h1>
+    <h1>Frost Client Old</h1>
 
-        <p class="subtitle">
-            The original Frost Client experience.<br>
-            Preserved for legacy Windows systems.
-        </p>
+    <p class="subtitle">
+        The original Frost Client installer from 2025.<br>
+        A legacy experience built for Minecraft 1.8.9 Forge.
+    </p>
 
-        <p class="version">
-            LEGACY RELEASE · WINDOWS 7
-        </p>
-    </section>
+    <p class="version">
+        RELEASE YEAR: 2025 · MINECRAFT 1.8.9 · FORGE
+    </p>
+</section>
 
-    <section class="panel warning">
-        <h2>⚠ Important Security Notice</h2>
+<section class="panel info" id="about">
+    <h2>❄ About This Version</h2>
 
-        <p>
-            This version is only recommended for users who specifically
-            need to run Frost Client on Windows 7.
-        </p>
+    <p>
+        Frost Client Old is an official legacy installer originally
+        released in 2025. It was designed to install a customized
+        Minecraft 1.8.9 Forge environment directly into the Minecraft
+        Launcher.
+    </p>
 
-        <br>
+    <br>
 
-        <p>
-            Please be aware that this is an older software version.
-            Its code and security architecture are not as advanced as
-            those implemented in the modern Frost Launcher.
-        </p>
+    <p>
+        This version allows players to enjoy a customized Minecraft
+        experience with support for custom Frost Client mods and
+        modifications.
+    </p>
 
-        <br>
+    <br>
 
-        <p>
-            Since this legacy version can be copied and modified by
-            third parties, anyone could potentially redistribute
-            altered or malicious versions pretending to be the original
-            Frost Client.
-        </p>
+    <p>
+        The installer has not received updates since its original
+        release in 2025. It remains available for users who need
+        compatibility with older Windows systems, especially Windows 7.
+    </p>
+</section>
 
-        <br>
+<section class="panel warning">
+    <h2>⚠ Important Security Warning</h2>
 
-        <p>
-            Always be careful with unofficial downloads and modified
-            copies. We cannot guarantee the safety or integrity of
-            third-party versions.
-        </p>
-    </section>
+    <p>
+        This is the original official Frost Client Old release.
+        However, its older and less protected architecture makes
+        it easier for third parties to copy, inspect and modify.
+    </p>
 
-    <section class="panel recommend">
-        <h2>❄ Recommended: Frost Launcher</h2>
+    <br>
 
-        <p>
-            If you are using Windows 10, Windows 11 or Linux,
-            we strongly recommend downloading the modern Frost Launcher
-            directly from our official GitHub release page.
-        </p>
+    <p>
+        This creates an important security risk: someone could take
+        the original installer, modify its contents and redistribute
+        a malicious version pretending to be the official Frost Client.
+    </p>
 
-        <br>
+    <br>
 
-        <p>
-            The Frost Launcher features a more advanced security
-            architecture, additional protections and stronger
-            safeguards around its source code and modification process.
-        </p>
+    <p>
+        These unofficial versions may contain unauthorized changes
+        or potentially harmful code. Always make sure you are using
+        the original download provided through our official project links.
+    </p>
 
-        <a class="launcher-btn"
-           href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
+    <br>
+
+    <p>
+        The warning concerns the possibility of malicious third-party
+        copies. It does not mean that the original 2025 installer
+        is itself malicious.
+    </p>
+</section>
+
+<section class="panel recommend">
+    <h2>❄ Recommended: Modern Frost Launcher</h2>
+
+    <p>
+        If you are using Windows 10, Windows 11 or Linux,
+        we strongly recommend downloading the modern Frost Launcher
+        instead of this legacy version.
+    </p>
+
+    <br>
+
+    <p>
+        Frost Launcher uses a more advanced security architecture
+        and additional code protection measures. Its development
+        and modification processes are also subject to additional
+        safeguards.
+    </p>
+
+    <br>
+
+    <p>
+        Unlike the legacy installer, the modern launcher is the
+        recommended platform for users who want a more maintained
+        and protected Frost Client experience.
+    </p>
+
+    <a class="secondary-btn"
+       href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
+       target="_blank"
+       rel="noopener noreferrer">
+        DOWNLOAD MODERN FROST LAUNCHER →
+    </a>
+</section>
+
+<section class="panel security" id="security">
+    <h2>🔒 Code Security & Protection</h2>
+
+    <p>
+        Frost Client Old and Frost Launcher do not have the same
+        level of security and code protection.
+    </p>
+
+    <br>
+
+    <p>
+        The legacy installer has a more accessible structure,
+        meaning that copying and modifying it is considerably easier.
+        This makes it more difficult to prevent unofficial
+        modifications and malicious redistributions.
+    </p>
+
+    <br>
+
+    <p>
+        Frost Launcher incorporates additional security mechanisms
+        designed to protect its software integrity and make
+        unauthorized code modifications more difficult.
+    </p>
+
+    <br>
+
+    <p>
+        Unauthorized modifications, redistribution or misuse of
+        protected software may also have legal consequences depending
+        on applicable laws and the circumstances involved.
+    </p>
+</section>
+
+<section class="download-area" id="download">
+
+    <div class="legacy">OFFICIAL 2025 INSTALLER</div>
+
+    <h2 style="margin-bottom:15px">
+        Get Frost Client Old
+    </h2>
+
+    <p class="subtitle">
+        For users who specifically need the legacy
+        Minecraft 1.8.9 Forge installation.
+    </p>
+
+    <br>
+
+    <a class="download-btn"
+       href="https://www.mediafire.com/file/kyxi0uijd7p6etj/Frost_Client_Setup.exe/file"
+       target="_blank"
+       rel="noopener noreferrer">
+        ↓ DOWNLOAD FROST CLIENT OLD
+    </a>
+
+    <p class="download-note">
+        Official legacy installer · Originally released in 2025<br>
+        External download hosted on MediaFire.
+    </p>
+
+</section>
+
+<section class="panel" style="text-align:center">
+    <h2>🌐 Official Frost Project Links</h2>
+
+    <p>
+        Always use the official project channels to find information,
+        source code and legitimate releases.
+    </p>
+
+    <div class="links">
+        <a href="https://discord.gg/We6xFMA8uY"
            target="_blank"
            rel="noopener noreferrer">
-            GET FROST LAUNCHER →
+            SOURCE CODE / DISCORD
         </a>
-    </section>
 
-    <section class="panel security">
-        <h2>🔒 Security & Code Protection</h2>
-
-        <p>
-            Frost Client Old does not provide the same level of
-            protection as the modern Frost Launcher.
-        </p>
-
-        <br>
-
-        <p>
-            The modern Frost Launcher includes additional safeguards
-            designed to make unauthorized modifications and
-            tampering more difficult.
-        </p>
-
-        <br>
-
-        <p>
-            Unauthorized modifications, redistribution or misuse of
-            protected software may violate applicable licenses,
-            intellectual property rights or other laws, depending
-            on the circumstances and jurisdiction.
-        </p>
-
-        <br>
-
-        <p>
-            Modifying software may also compromise its security,
-            integrity and compatibility.
-        </p>
-    </section>
-
-    <section class="download-area">
-
-        <div class="legacy">WINDOWS 7 LEGACY DOWNLOAD</div>
-
-        <h2 style="margin-bottom:15px">
-            Download Frost Client Old
-        </h2>
-
-        <p class="subtitle">
-            Only download this version if you specifically need
-            the legacy Windows 7 edition.
-        </p>
-
-        <br>
-
-        <a class="download-btn"
-           href="https://www.mediafire.com/file/kyxi0uijd7p6etj/Frost_Client_Setup.exe/file"
+        <a href="https://eu.frostclient.org"
            target="_blank"
            rel="noopener noreferrer">
-            ↓ DOWNLOAD LEGACY VERSION
+            OFFICIAL WEBSITE
         </a>
 
-        <p class="download-note">
-            External download hosted on MediaFire.<br>
-            Verify the installer before running it.
-        </p>
-
-    </section>
+        <a href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
+           target="_blank"
+           rel="noopener noreferrer">
+            FROST LAUNCHER
+        </a>
+    </div>
+</section>
 
 </main>
 
 <footer>
-    ❄ FROST CLIENT OLD · LEGACY EDITION<br>
-    Use the modern Frost Launcher whenever possible.<br>
+    ❄ FROST CLIENT OLD · OFFICIAL LEGACY EDITION<br>
+    Originally released in 2025 · Minecraft 1.8.9 Forge<br>
     © Frost Project
 </footer>
 
