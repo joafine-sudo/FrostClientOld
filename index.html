@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<meta name="claude:search" content="Landing page for a Minecraft 1.8.9 Forge mod client called Frost Client. Multi-tab site (Home, About, Mod Software, Download, Security, Source Code, Status, Donate) with a dark blue/purple gradient theme, floating particle background, multi-platform download cards (Windows, Linux, macOS, Android), live Discord/GitHub stat counters and a PayPal donate page. Resembles a dark-mode SaaS marketing site.">
-<title>Frost Client</title>
+<title>Frost Client Old</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -134,27 +133,17 @@ a {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 5px;
-}
-
-@media(min-width:851px) {
-    .nav-links {
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-    .nav-links::-webkit-scrollbar {
-        display: none;
-    }
+    gap: 8px;
 }
 
 .nav-links button {
     border: 0;
     background: transparent;
     color: #9eacc2;
-    padding: 12px 14px;
+    padding: 12px 16px;
     border-radius: 10px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 650;
     cursor: pointer;
     display: flex;
@@ -179,9 +168,6 @@ a {
     background: #10233a;
 }
 
-/* FIX: the markup used class="nav-donate" while this rule targeted ".donate",
-   so the official-site link rendered as plain unstyled text. Selector and
-   markup are now aligned (see .donate below / data-page link markup). */
 .nav-links .donate {
     background: #f6c95c;
     color: #17120a;
@@ -190,6 +176,11 @@ a {
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
+    text-decoration: none;
+    padding: 11px 18px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .25s;
 }
 
 .nav-links .donate:hover {
@@ -233,9 +224,9 @@ a {
 /* COMMON */
 
 .container {
-    max-width: 1120px;
+    max-width: 1000px;
     margin: auto;
-    padding: 75px 25px;
+    padding: 65px 25px;
 }
 
 .page-heading {
@@ -283,23 +274,19 @@ a {
     -webkit-background-clip: text;
 }
 
-.muted {
-    color: var(--muted);
-}
-
 /* HOME */
 
 .hero {
-    min-height: 650px;
+    min-height: 600px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 80px 20px;
+    padding: 80px 20px 50px;
 }
 
 .hero-inner {
-    max-width: 950px;
+    max-width: 900px;
     animation: heroIn 1s ease both;
 }
 
@@ -317,14 +304,14 @@ a {
 }
 
 .hero h1 {
-    font-size: clamp(48px,8vw,88px);
+    font-size: clamp(46px,8vw,84px);
     line-height: 1.12;
-    letter-spacing: -5px;
+    letter-spacing: -4.5px;
     font-weight: 900;
 }
 
 .hero-description {
-    max-width: 750px;
+    max-width: 720px;
     margin: 25px auto 0;
     color: var(--muted);
     font-size: 17px;
@@ -374,8 +361,8 @@ a {
 }
 
 .btn:hover {
-    transform: translateY(-5px);
-    filter: brightness(1.15);
+    transform: translateY(-4px);
+    filter: brightness(1.12);
     box-shadow: 0 12px 35px rgba(50,140,255,.2);
 }
 
@@ -384,7 +371,7 @@ a {
     justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 27px;
+    margin-top: 28px;
 }
 
 .platform {
@@ -407,47 +394,7 @@ a {
     flex-shrink: 0;
 }
 
-/* HOME BOTTOM */
-
-.home-info {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 25px 75px;
-}
-
-.home-info-box {
-    border: 1px solid var(--border);
-    background: linear-gradient(120deg,#101c2c,#0c1421);
-    padding: 25px;
-    border-radius: 17px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.home-info-box h3 {
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.home-info-box p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.home-info-box .btn {
-    flex-shrink: 0;
-}
-
 /* CARDS */
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 20px;
-}
 
 .card {
     padding: 29px;
@@ -465,7 +412,7 @@ a {
 }
 
 .card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-5px);
     background: var(--surface2);
     border-color: rgba(80,165,255,.4);
     box-shadow: 0 15px 40px rgba(0,0,0,.2);
@@ -479,7 +426,7 @@ a {
     border-radius: 13px;
     background: rgba(55,145,255,.10);
     color: #56b7ff;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .card-icon svg {
@@ -489,17 +436,13 @@ a {
 
 .card h3 {
     font-size: 17px;
-    margin-bottom: 13px;
+    margin-bottom: 12px;
 }
 
 .card p {
-    font-size: 13px;
-    line-height: 1.9;
+    font-size: 13.5px;
+    line-height: 1.85;
     color: #98a8bd;
-}
-
-.card.full {
-    grid-column: 1 / -1;
 }
 
 .card.warning {
@@ -511,38 +454,36 @@ a {
     color: #ffc96e;
 }
 
-.card.recommended {
-    border-left: 3px solid #42b6ff;
+/* LINKS BOX (DISCORD & OFFICIAL SITE) */
+
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 850px;
+    margin: 0 auto 60px;
 }
 
-.card.security {
-    border-left: 3px solid #a68aff;
+.home-info-box {
+    border: 1px solid var(--border);
+    background: linear-gradient(120deg,#101c2c,#0c1421);
+    padding: 25px;
+    border-radius: 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
 }
 
-.card.success {
-    border-left: 3px solid #51d6a0;
+.home-info-box h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
 }
 
-/* LINKS */
-
-.text-link {
-    display: inline-flex;
-    margin-top: 20px;
-    align-items: center;
-    gap: 7px;
-    color: #69bfff;
-    font-size: 12px;
-    font-weight: 800;
-    text-decoration: none;
-}
-
-.text-link:hover {
-    color: white;
-}
-
-.text-link svg {
-    width: 15px;
-    height: 15px;
+.home-info-box p {
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.7;
 }
 
 /* DOWNLOAD PAGE */
@@ -561,7 +502,7 @@ a {
 }
 
 .download-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
     border-color: rgba(70,160,255,.55);
     box-shadow: 0 20px 55px rgba(0,0,0,.3);
 }
@@ -579,7 +520,7 @@ a {
 }
 
 .download-card p {
-    font-size: 13px;
+    font-size: 13.5px;
     color: var(--muted);
     line-height: 1.9;
 }
@@ -594,67 +535,6 @@ a {
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1px;
-}
-
-/* SOURCE PAGE */
-
-.source-card {
-    text-align: center;
-    padding: 45px 30px;
-}
-
-.source-card .card-icon {
-    margin: 0 auto 22px;
-}
-
-/* STATUS */
-
-.status-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    color: #ffc96e;
-    background: rgba(255,190,75,.09);
-    border: 1px solid rgba(255,190,75,.2);
-    padding: 10px 15px;
-    border-radius: 30px;
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    background: #ffc15b;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.status-details {
-    max-width: 700px;
-    margin: 30px auto;
-    padding: 27px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-}
-
-.status-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-}
-
-.status-row:last-child {
-    border: 0;
-}
-
-.status-row span:last-child {
-    color: #aabbd0;
 }
 
 /* FOOTER */
@@ -675,214 +555,29 @@ footer {
 }
 
 footer p {
-    font-size: 11px;
+    font-size: 11.5px;
     color: #72839b;
     line-height: 2.2;
 }
 
-/* ABOUT — project info grid (merged from the PHP version) */
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    gap: 20px;
-    max-width: 1000px;
-    margin: 0 auto 28px;
-}
-
-.about-stats {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-}
-
-.about-stats strong {
-    display: block;
-    font-size: 17px;
-    color: var(--text);
-}
-
-.about-stats span {
-    font-size: 11px;
-    color: var(--muted);
-}
-
-.about-fact {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.about-fact:last-child {
-    border: 0;
-}
-
-.about-fact svg {
-    width: 20px;
-    height: 20px;
-    color: #56b7ff;
-    flex-shrink: 0;
-}
-
-.about-fact small {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    margin-bottom: 2px;
-}
-
-@media(max-width:760px) {
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* DOWNLOAD — secondary platform cards (Linux / macOS / Android) */
-
-.platform-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 16px;
-    margin-top: 18px;
-}
-
-.platform-card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 22px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    background: var(--surface);
+footer a {
+    color: #69bfff;
     text-decoration: none;
-    transition: .3s;
 }
 
-.platform-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(80,165,255,.4);
-    background: var(--surface2);
-}
-
-.platform-card svg {
-    width: 26px;
-    height: 26px;
-    color: #56b7ff;
-}
-
-.platform-card h3 {
-    font-size: 15px;
-}
-
-.platform-card p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-@media(max-width:760px) {
-    .platform-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* MOD SOFTWARE */
-
-.ms-card ul {
-    list-style: none;
-    margin: 14px 0 18px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-}
-
-.ms-card li {
-    font-size: 12px;
-    color: var(--muted);
-    margin: 5px 0;
-}
-
-.ms-card li strong {
-    color: var(--text);
-}
-
-/* STATUS — live stat cards */
-
-.stat-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 16px;
-    max-width: 700px;
-    margin: 0 auto 24px;
-}
-
-.stat-card {
-    text-align: center;
-    padding: 24px 14px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--surface);
-}
-
-.stat-val {
-    display: block;
-    font-size: clamp(26px,4vw,38px);
-    font-weight: 850;
-}
-
-.stat-lbl {
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-@media(max-width:650px) {
-    .stat-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* DONATE */
-
-.btn-donate {
-    color: #17120a;
-    background: linear-gradient(110deg,#ffc93c,#ff9500);
-}
-
-.donate-box {
-    max-width: 650px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.donate-note {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 18px;
-    font-size: 11px;
-    color: var(--muted);
-}
-
-.donate-note svg {
-    width: 14px;
-    height: 14px;
+footer a:hover {
+    text-decoration: underline;
 }
 
 /* RESPONSIVE */
 
-@media(max-width:1050px) {
-    .nav-links button {
-        padding: 11px 9px;
-        font-size: 11px;
+@media(max-width:760px) {
+    .links-grid {
+        grid-template-columns: 1fr;
     }
 }
 
-@media(max-width:850px) {
+@media(max-width:650px) {
     .mobile-menu {
         display: block;
     }
@@ -914,11 +609,9 @@ footer p {
         margin: 5px 0 0;
         justify-content: center;
     }
-}
 
-@media(max-width:650px) {
     .hero {
-        min-height: 560px;
+        min-height: 520px;
     }
 
     .hero h1 {
@@ -929,25 +622,12 @@ footer p {
         font-size: 14px;
     }
 
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .card.full {
-        grid-column: auto;
-    }
-
-    .home-info-box {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
     .download-card {
         padding: 25px;
     }
 
     .container {
-        padding: 55px 20px;
+        padding: 50px 20px;
     }
 }
 
@@ -988,14 +668,6 @@ footer p {
             Home
         </button>
 
-        <button data-page="about">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M12 11v5m0-8h.01"/>
-            </svg>
-            About
-        </button>
-
         <button data-page="download">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -1004,48 +676,7 @@ footer p {
             Download
         </button>
 
-        <button data-page="modsoftware">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
-            </svg>
-            Mod Software
-        </button>
-
-        <button data-page="security">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-                <path d="m9 12 2 2 4-4"/>
-            </svg>
-            Security
-        </button>
-
-        <button data-page="source">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="m8 17-5-5 5-5m8 10 5-5-5-5m-2-7-4 20"/>
-            </svg>
-            Source Code
-        </button>
-
-        <button data-page="status">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 3v18h18"/>
-                <path d="m7 14 4-4 4 4 6-7"/>
-            </svg>
-            Status
-        </button>
-
-        <button data-page="donate">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>
-            </svg>
-            Donate
-        </button>
-
-        <!-- FIX: class changed from "nav-donate" to "donate" so the
-             ".nav-links .donate" CSS rule actually applies (gold pill). -->
-        <a class="donate" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer"
-           style="text-decoration:none;padding:12px 20px;font-size:12px;font-weight:800">
+        <a class="donate" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">
             Official Website ↗
         </a>
 
@@ -1076,9 +707,9 @@ footer p {
             </h1>
 
             <p class="hero-description">
-                The classic Frost Client experience.
-                A customized Minecraft 1.8.9 Forge installation
-                with support for custom mods and modifications.
+                O instalador oficial criado em 2025 (nunca mais atualizado desde então).
+                Desenvolvido apenas para instalar uma versão <strong>Minecraft 1.8.9 Forge</strong> customizada
+                diretamente dentro do launcher do Minecraft para poderes jogar com mods próprios.
             </p>
 
             <div class="buttons">
@@ -1088,12 +719,12 @@ footer p {
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <path d="m7 10 5 5 5-5M12 15V3"/>
                     </svg>
-                    Download
+                    Download Windows
                 </button>
 
-                <button class="btn btn-secondary" onclick="navigate('about')">
-                    Learn More →
-                </button>
+                <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">
+                    Source Code (Discord) ↗
+                </a>
 
             </div>
 
@@ -1127,143 +758,29 @@ footer p {
 
     </section>
 
-    <div class="home-info">
-
-        <div class="home-info-box">
-
-            <div>
-                <h3>Looking for the modern Frost Launcher?</h3>
-                <p>
-                    Windows 10/11 and Linux users should consider
-                    the newer and more protected Frost Launcher.
-                </p>
+    <div style="padding: 0 25px;">
+        <div class="links-grid">
+            <div class="home-info-box">
+                <div>
+                    <h3>Source Code in Discord</h3>
+                    <p>Encontra o código-fonte, suporte e comunidade oficial no nosso servidor do Discord.</p>
+                </div>
+                <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">
+                    Aceder ao Discord ↗
+                </a>
             </div>
 
-            <a class="btn btn-secondary"
-               href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
-               target="_blank" rel="noopener noreferrer">
-                Modern Launcher ↗
-            </a>
-
+            <div class="home-info-box">
+                <div>
+                    <h3>Official Website</h3>
+                    <p>Visita o site oficial do Frost Client para versões mais recentes e informações do projeto.</p>
+                </div>
+                <a class="btn btn-secondary" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">
+                    eu.frostclient.org ↗
+                </a>
+            </div>
         </div>
-
     </div>
-
-</div>
-
-<!-- ABOUT PAGE -->
-
-<div class="page" id="page-about">
-
-    <div class="page-heading">
-        <div class="eyebrow">ABOUT THE PROJECT</div>
-        <h1>About Frost Client</h1>
-        <p>A short overview of Frost Client and the project behind it.</p>
-    </div>
-
-    <main class="container">
-
-        <div class="about-grid">
-
-            <article class="card">
-                <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/></svg> Open Source Minecraft Client</div>
-                <h3 style="font-size:24px;margin:14px 0 8px">Frost Client</h3>
-                <p>A Minecraft client project focused on performance, useful mods and a straightforward launcher experience.</p>
-                <div class="about-stats">
-                    <div><strong>900+</strong><span>Players</span></div>
-                    <div><strong>1.8.9</strong><span>Main version</span></div>
-                    <div><strong>2026</strong><span>Website launch</span></div>
-                </div>
-            </article>
-
-            <article class="card">
-                <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></svg> Project Information</div>
-                <div style="margin-top:16px">
-                    <div class="about-fact">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                        <div><small>Created by</small><strong>JoafineCraft123 · Portugal</strong></div>
-                    </div>
-                    <div class="about-fact">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-                        <div><small>Website hosting</small><strong>Newcastle upon Tyne, England</strong></div>
-                    </div>
-                    <div class="about-fact">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 12 4.5-4.5M22 12l-4.5 4.5M2 12h20M2 12l4.5 4.5M22 12l-4.5-4.5"/></svg>
-                        <div><small>Community highlight</small><strong>Thailand</strong></div>
-                    </div>
-                    <div class="about-fact">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>
-                        <div><small>Official website</small><strong>eu.frostclient.org</strong></div>
-                    </div>
-                </div>
-            </article>
-
-        </div>
-
-        <div class="grid">
-
-            <article class="card">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 2v20M3 7l18 10M3 17 21 7"/>
-                    </svg>
-                </div>
-                <h3>Official 2025 Release</h3>
-                <p>
-                    Frost Client Old is an official legacy installer
-                    originally created and released in 2025.
-                    It has not received updates since its original release.
-                </p>
-            </article>
-
-            <article class="card">
-                <div class="card-icon">
-                    <!-- FIX: was reusing the "Source Code" nav icon; now uses
-                         the same block/gem icon shown for Minecraft on Home. -->
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m8 3-5 9 5 9h8l5-9-5-9z"/>
-                        <path d="m8 12 4-5 4 5-4 5z"/>
-                    </svg>
-                </div>
-                <h3>Minecraft 1.8.9 Forge</h3>
-                <p>
-                    Designed to install a customized Minecraft 1.8.9
-                    Forge environment directly into the Minecraft
-                    Launcher.
-                </p>
-            </article>
-
-            <article class="card">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 3v18m-9-9h18"/>
-                        <circle cx="12" cy="12" r="9"/>
-                    </svg>
-                </div>
-                <h3>Custom Mods</h3>
-                <p>
-                    Supports the customized Frost Client environment
-                    and its own custom modifications and mods.
-                </p>
-            </article>
-
-            <article class="card">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="16" rx="2"/>
-                        <path d="M8 9h8M8 13h8"/>
-                    </svg>
-                </div>
-                <h3>Legacy Compatibility</h3>
-                <p>
-                    Preserved for users who specifically need the
-                    older Windows 7-compatible installation.
-                </p>
-            </article>
-
-        </div>
-
-    </main>
 
 </div>
 
@@ -1273,10 +790,9 @@ footer p {
 
     <div class="page-heading">
         <div class="eyebrow">OFFICIAL DOWNLOAD</div>
-        <h1>Choose your platform</h1>
+        <h1>Windows 7/10/11</h1>
         <p>
-            The classic installer below is for Windows. Linux, macOS and
-            Android users can grab the modern Frost Launcher instead.
+            Instalador oficial legado do Frost Client (2025) para Minecraft 1.8.9 Forge.
         </p>
     </div>
 
@@ -1286,7 +802,7 @@ footer p {
 
             <div class="download-card">
 
-                <span class="release-label">LEGACY RELEASE · 2025</span>
+                <span class="release-label">OFFICIAL RELEASE · 2025 (UNUPDATED)</span>
 
                 <svg class="windows-logo" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M1 4.5 10 3v8H1zm10 6.5V3l12-2v10zm-10 2h9v8l-9-1.5zm10 0h12v10l-12-2z"/>
@@ -1295,17 +811,12 @@ footer p {
                 <h2>Windows 7/10/11</h2>
 
                 <p>
-                    Download the original Frost Client Old installer
-                    for Windows.
-
-                    <br><br>
-
-                    Minecraft 1.8.9 Forge · Custom Frost Mods
-                    <br>
-                    Originally released in 2025.
+                    Este é o instalador oficial original criado em <strong>2025</strong>, mas <strong>nunca mais foi atualizado</strong> desde então.
+                    Serve apenas para instalar uma versão <strong>Minecraft 1.8.9 Forge customizada</strong> dentro do launcher do Minecraft, permitindo jogar com mods próprios.
                 </p>
 
                 <a class="btn btn-primary"
+                   style="margin-top:26px"
                    href="https://www.mediafire.com/file/kyxi0uijd7p6etj/Frost_Client_Setup.exe/file"
                    target="_blank" rel="noopener noreferrer">
 
@@ -1314,12 +825,11 @@ footer p {
                         <path d="m7 10 5 5 5-5M12 15V3"/>
                     </svg>
 
-                    Download Frost Client Old
+                    Download Frost Client Old (Windows 7/10/11)
                 </a>
 
-                <p style="font-size:11px;margin-top:18px">
-                    External download hosted on MediaFire.
-                    Verify the installer before running it.
+                <p style="font-size:11.5px;margin-top:16px">
+                    Download externo alojado no MediaFire.
                 </p>
 
             </div>
@@ -1331,491 +841,39 @@ footer p {
                         <path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0z"/>
                     </svg>
                 </div>
-                <h3>Before downloading</h3>
+                <h3>Aviso de Segurança Importante</h3>
                 <p>
-                    This is an older installer from 2025.
-                    Be careful with unofficial copies and modified
-                    versions that may pretend to be the original.
+                    Como esta versão disponibilizada é antiga (2025) e nunca mais recebeu atualizações, é <strong>muito mais fácil criar versões mal-intencionadas</strong> a partir dela.
+                    Ou seja, qualquer pessoa pode pegar no código deste ficheiro, modificá-lo e distribuir cópias maliciosas a fingir que são o Frost Client original.
+                    <br><br>
+                    Faz o download apenas através dos links oficiais listados aqui.
                 </p>
             </div>
 
-            <div class="platform-grid">
-
-                <a class="platform-card" href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>
-                    <h3>Linux</h3>
-                    <p>Download the modern Frost Launcher for Linux.</p>
-                </a>
-
-                <a class="platform-card" href="https://eu.frostclient.org/mac/" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.7 12.5c0-2.6 2.1-3.9 2.2-4-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1 1-4 1-.8 0-2.1-1-3.5-1-1.8 0-3.5 1-4.4 2.7-1.9 3.3-.5 8.1 1.3 10.8.9 1.3 2 2.8 3.4 2.7 1.3-.1 1.8-.9 3.4-.9s2.1.9 3.5.8c1.4 0 2.4-1.3 3.3-2.6.6-1 1-1.9 1.5-3.1-3.6-1.4-3.9-5-3.9-5.4Zm-2.9-7.2c.7-.9 1.2-2.1 1.1-3.3-1.1 0-2.4.7-3.1 1.6-.7.8-1.3 2.1-1.1 3.2 1.2.1 2.4-.6 3.1-1.5Z"/></svg>
-                    <h3>macOS</h3>
-                    <p>Get the Frost Launcher build for macOS.</p>
-                </a>
-
-                <a class="platform-card" href="https://eu.frostclient.org/pojav" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
-                    <h3>Android (8.0+)</h3>
-                    <p>Play via PojavLauncher on Android 8.0+.</p>
-                </a>
-
-            </div>
-
-        </div>
-
-    </main>
-
-</div>
-
-<!-- MOD SOFTWARE PAGE -->
-
-<div class="page" id="page-modsoftware">
-
-    <div class="page-heading">
-        <div class="eyebrow">DEVELOPMENT</div>
-        <h1>Mod Software &amp; Tools</h1>
-        <p>
-            All the files, loaders and tools used to build and modify
-            Frost Client. Everything you need to create your own version.
-        </p>
-    </div>
-
-    <main class="container">
-
-        <div class="grid">
-
-            <article class="card ms-card">
-                <div class="card-icon" style="color:#e97b3c;background:rgba(233,123,60,.1)">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1 1-2.5 2.2-2.5 4.5a2.5 2.5 0 0 0 1 2Z"/><path d="M12 22c4.2 0 7-2.7 7-6.5 0-4-2-6.5-3-8-.2 2-1.5 3-1.5 3C14 7 15 4 12 1c-1 4-2.5 6-4 8-1.5 2-2.5 4.5-2.5 6.5C5.5 19.3 7.8 22 12 22Z"/></svg>
-                </div>
-                <h3>Minecraft Forge 1.8.9</h3>
-                <p>Forge is the mod loader required to run mods on Minecraft 1.8.9. Install this first before adding any mods to your client.</p>
-                <ul>
-                    <li><strong>Type:</strong> Mod Loader</li>
-                    <li><strong>Size:</strong> ~4 MB</li>
-                    <li><strong>Extension:</strong> .jar</li>
-                </ul>
-                <a class="btn btn-secondary" style="width:100%"
-                   href="https://maven.minecraftforge.net/net/minecraftforge/forge/1.8.9-11.15.1.2318-1.8.9/forge-1.8.9-11.15.1.2318-1.8.9-installer.jar"
-                   target="_blank" rel="noopener noreferrer">Download</a>
-            </article>
-
-            <article class="card ms-card">
-                <div class="card-icon" style="color:#7c4dff;background:rgba(124,77,255,.1)">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 17-5-5 5-5m8 10 5-5-5-5m-2-7-4 20"/></svg>
-                </div>
-                <h3>Bytecode Viewer 2.13.2</h3>
-                <p>A powerful Java decompiler and bytecode editor. Use it to inspect, edit and recompile the client JAR files.</p>
-                <ul>
-                    <li><strong>Type:</strong> Decompiler / Editor</li>
-                    <li><strong>Size:</strong> ~70 MB</li>
-                    <li><strong>Extension:</strong> .jar</li>
-                </ul>
-                <a class="btn btn-secondary" style="width:100%"
-                   href="https://github.com/Konloch/bytecode-viewer/releases/download/v2.13.2/Bytecode-Viewer-2.13.2.jar"
-                   target="_blank" rel="noopener noreferrer">Download</a>
-            </article>
-
-            <article class="card ms-card">
-                <div class="card-icon" style="color:#00c2ff;background:rgba(0,194,255,.1)">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
-                </div>
-                <h3>Cloud Client Mod Base</h3>
-                <p>The base source code used to build Frost Client. This is the starting point for creating your own client with custom mods and features.</p>
-                <ul>
-                    <li><strong>Type:</strong> Source Code</li>
-                    <li><strong>Size:</strong> ~24 MB</li>
-                    <li><strong>Extension:</strong> .zip</li>
-                </ul>
-                <a class="btn btn-secondary" style="width:100%"
-                   href="https://github.com/cloudclientdev/cloudclient/archive/refs/heads/develop.zip"
-                   target="_blank" rel="noopener noreferrer">Download</a>
-            </article>
-
-        </div>
-
-        <div class="card full" style="margin-top:20px">
-            <h3>Frost Client Runs on Mod Loaders &amp; Mod Software</h3>
-            <p>Frost Client is built on top of mod loaders (like Forge) and mod software. This means you can add, remove and test mods locally before sharing or using them in your own builds.</p>
-        </div>
-
-        <div class="card warning full" style="margin-top:14px">
-            <h3>Legal Notice: Resale is Prohibited</h3>
-            <p>You are free to study, modify and test the project locally. However, you may NOT resell the project or any modified version of it. Under Portuguese law, unauthorized resale of open-source software can lead to financial compensation of up to $2,265 USD, among other legal consequences.</p>
-        </div>
-
-    </main>
-
-</div>
-
-<!-- SECURITY PAGE -->
-
-<div class="page" id="page-security">
-
-    <div class="page-heading">
-        <div class="eyebrow">IMPORTANT INFORMATION</div>
-        <h1>Security &amp; Protection</h1>
-        <p>
-            Understand the differences between the legacy installer
-            and the modern Frost Launcher.
-        </p>
-    </div>
-
-    <main class="container">
-
-        <div class="grid">
-
-            <article class="card warning full">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 9v4m0 4h.01"/>
-                        <path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0z"/>
-                    </svg>
+            <div class="links-grid" style="margin-top:22px; margin-bottom:0;">
+                <div class="home-info-box">
+                    <div>
+                        <h3>Source Code in Discord</h3>
+                        <p>https://discord.gg/We6xFMA8uY</p>
+                    </div>
+                    <a class="btn btn-secondary" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">
+                        Abrir Discord ↗
+                    </a>
                 </div>
 
-                <h3>Important Security Warning</h3>
-
-                <p>
-                    This is the original official Frost Client Old
-                    release created in 2025. However, its older
-                    architecture and lack of ongoing updates mean
-                    its security and code protection are not as
-                    advanced as those of the modern Frost Launcher.
-                </p>
-
-                <br>
-
-                <p>
-                    Its structure is considerably easier for
-                    third parties to copy, inspect and modify.
-                    Anyone could potentially create altered or
-                    malicious versions of this program and
-                    redistribute them while pretending to be
-                    the original Frost Client.
-                </p>
-
-                <br>
-
-                <p>
-                    These unofficial copies may contain harmful
-                    modifications, unauthorized code or other
-                    security risks.
-                </p>
-
-                <br>
-
-                <p>
-                    This warning concerns potentially malicious
-                    third-party copies. It does not mean that
-                    the original official 2025 installer is
-                    itself malicious.
-                </p>
-            </article>
-
-            <article class="card security">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-                    </svg>
+                <div class="home-info-box">
+                    <div>
+                        <h3>Official Website</h3>
+                        <p>https://eu.frostclient.org</p>
+                    </div>
+                    <a class="btn btn-secondary" href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">
+                        Visitar Website ↗
+                    </a>
                 </div>
-
-                <h3>Legacy Code Protection</h3>
-
-                <p>
-                    The legacy installer has a more accessible
-                    structure. Copying and modifying it is
-                    considerably easier, increasing the risk
-                    of unofficial and malicious redistributions.
-                </p>
-            </article>
-
-            <article class="card security">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="11" width="18" height="11" rx="2"/>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                    </svg>
-                </div>
-
-                <h3>Modern Code Protection</h3>
-
-                <p>
-                    The modern Frost Launcher incorporates
-                    additional safeguards intended to protect
-                    software integrity and make unauthorized
-                    modifications more difficult.
-                </p>
-            </article>
-
-            <article class="card recommended full">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m12 2 2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>
-                    </svg>
-                </div>
-
-                <h3>Recommended: Modern Frost Launcher</h3>
-
-                <p>
-                    If you are using Windows 10, Windows 11 or Linux,
-                    we strongly recommend downloading the modern
-                    Frost Launcher directly from the official
-                    GitHub release page.
-                </p>
-
-                <br>
-
-                <p>
-                    Its additional security mechanisms and code
-                    protections are designed to make unauthorized
-                    modifications more difficult.
-                </p>
-
-                <br>
-
-                <p>
-                    Unauthorized modifications, redistribution
-                    or misuse of protected software may have
-                    legal consequences depending on applicable
-                    laws and circumstances.
-                </p>
-
-                <a class="text-link"
-                   href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
-                   target="_blank" rel="noopener noreferrer">
-                    Download Modern Frost Launcher →
-                </a>
-            </article>
-
-        </div>
-
-    </main>
-
-</div>
-
-<!-- SOURCE CODE PAGE -->
-
-<div class="page" id="page-source">
-
-    <div class="page-heading">
-        <div class="eyebrow">DEVELOPMENT &amp; COMMUNITY</div>
-        <h1>Source Code</h1>
-        <p>
-            Find the Frost Project community and official
-            development resources.
-        </p>
-    </div>
-
-    <main class="container">
-
-        <div class="card full" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
-            <div class="card-icon" style="width:60px;height:60px;flex-shrink:0">
-                <svg viewBox="0 0 24 24" fill="currentColor" style="width:30px;height:30px"><path d="M12 .5A11.5 11.5 0 0 0 .5 12.3a11.5 11.5 0 0 0 7.9 11c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-11A11.5 11.5 0 0 0 12 .5z"/></svg>
-            </div>
-            <div style="flex:1;min-width:240px">
-                <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="m8 17-5-5 5-5m8 10 5-5-5-5"/></svg> Open Source</div>
-                <h3 style="font-size:22px;margin:12px 0 8px">Frost Client Launcher Is Open Source</h3>
-                <p style="margin-bottom:18px">Built in the open with zero pay-to-win mechanics. Browse the launcher repository on GitHub to check releases, review commits or send pull requests.</p>
-                <a class="btn btn-primary" href="https://github.com/joafine-sudo/frostapp" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12.3a11.5 11.5 0 0 0 7.9 11c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-11A11.5 11.5 0 0 0 12 .5z"/></svg>
-                    Open GitHub Repository
-                </a>
-            </div>
-        </div>
-
-        <div class="grid" style="margin-top:16px">
-            <article class="card">
-                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
-                <h3>Transparent Code</h3>
-                <p>Inspect the launcher and updater directly on GitHub.</p>
-            </article>
-            <article class="card">
-                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6a3 3 0 0 0 3 3h3m3-11 3-3-3-3"/></svg></div>
-                <h3>Community Builds</h3>
-                <p>Fork, test locally and contribute improvements.</p>
-            </article>
-            <article class="card">
-                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg></div>
-                <h3>No Pay-to-Win</h3>
-                <p>Free and open without adware or locked perks.</p>
-            </article>
-        </div>
-
-        <div class="grid" style="margin-top:16px">
-
-            <article class="card source-card">
-                <div class="card-icon">
-                    <!-- FIX: this card links to Discord but was showing the
-                         GitHub "octocat" logo. Swapped for a Discord mark. -->
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20.3 5.4A18 18 0 0 0 15.7 4l-.3.6a16.6 16.6 0 0 1 4 1.3 16.3 16.3 0 0 0-14.8 0 15 15 0 0 1 4-1.3L8.3 4a18 18 0 0 0-4.6 1.4C1 10 .3 14.5.6 19a18.2 18.2 0 0 0 5.5 2.8l.9-1.4a11.6 11.6 0 0 1-1.8-.9l.4-.3a13 13 0 0 0 11.1 0l.4.3a11.6 11.6 0 0 1-1.8.9l.9 1.4A18.1 18.1 0 0 0 23.4 19c.4-5.2-1-9.6-3.1-13.6ZM8.5 16.4c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Z"/>
-                    </svg>
-                </div>
-
-                <h3>Frost Project Community</h3>
-
-                <p>
-                    Visit the official Frost Project Discord
-                    to find community information, development
-                    discussions and source code resources.
-                </p>
-
-                <a class="btn btn-primary"
-                   href="https://discord.gg/We6xFMA8uY"
-                   target="_blank" rel="noopener noreferrer"
-                   style="margin-top:25px">
-                    Open Discord ↗
-                </a>
-            </article>
-
-            <article class="card source-card">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>
-                    </svg>
-                </div>
-
-                <h3>Official Website</h3>
-
-                <p>
-                    Visit the main Frost Client website
-                    for the modern launcher, project information
-                    and official announcements.
-                </p>
-
-                <a class="btn btn-secondary"
-                   href="https://eu.frostclient.org"
-                   target="_blank" rel="noopener noreferrer"
-                   style="margin-top:25px">
-                    Visit Website ↗
-                </a>
-            </article>
-
-        </div>
-
-    </main>
-
-</div>
-
-<!-- STATUS PAGE -->
-
-<div class="page" id="page-status">
-
-    <div class="page-heading">
-        <div class="eyebrow">LIVE STATUS</div>
-        <h1>Project Status</h1>
-        <p>
-            Live release downloads and Discord community counters for Frost Client.
-        </p>
-    </div>
-
-    <main class="container">
-
-        <div class="stat-grid">
-            <div class="stat-card">
-                <span class="stat-val" data-live-stat="downloads">—</span>
-                <span class="stat-lbl">Downloads</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-val" data-live-stat="online">—</span>
-                <span class="stat-lbl">Online Players</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-val" data-live-stat="members">—</span>
-                <span class="stat-lbl">Total Members</span>
-            </div>
-        </div>
-
-        <div style="text-align:center">
-            <div class="status-label">
-                <span class="status-dot"></span>
-                Legacy Release · No Recent Updates
-            </div>
-        </div>
-
-        <div class="status-details">
-
-            <div class="status-row">
-                <span>Project</span>
-                <span>Frost Client Old</span>
-            </div>
-
-            <div class="status-row">
-                <span>Release Year</span>
-                <span>2025</span>
-            </div>
-
-            <div class="status-row">
-                <span>Last Update</span>
-                <span>2025</span>
-            </div>
-
-            <div class="status-row">
-                <span>Minecraft Version</span>
-                <span>1.8.9 Forge</span>
-            </div>
-
-            <div class="status-row">
-                <span>Supported Platform</span>
-                <span>Windows 7/10/11</span>
-            </div>
-
-            <div class="status-row">
-                <span>Development</span>
-                <span>Legacy / No recent updates</span>
             </div>
 
         </div>
 
-        <div class="card warning" style="max-width:700px;margin:auto">
-            <h3>Legacy Software Notice</h3>
-            <p>
-                Frost Client Old is maintained as a legacy release.
-                For the more modern Frost Project experience,
-                we recommend checking the modern Frost Launcher.
-            </p>
-
-            <a class="text-link"
-               href="https://github.com/joafine-sudo/frostapp/releases/tag/minecraft"
-               target="_blank" rel="noopener noreferrer">
-                View Modern Launcher →
-            </a>
-        </div>
-
-    </main>
-
-</div>
-
-<!-- DONATE PAGE -->
-
-<div class="page" id="page-donate">
-
-    <div class="page-heading">
-        <div class="eyebrow">OPTIONAL SUPPORT</div>
-        <h1>Donate</h1>
-        <p>Optional contributions to help cover hosting and development tools.</p>
-    </div>
-
-    <main class="container">
-        <div class="card download-card donate-box">
-            <div class="eyebrow" style="color:#ffc96e;background:rgba(255,190,75,.09);border-color:rgba(255,190,75,.2)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                Optional Support
-            </div>
-            <h2 style="margin:16px 0 10px">Support Frost Client</h2>
-            <p>If you enjoy Frost Client, you can send a voluntary donation via PayPal. It is completely optional and never required.</p>
-            <a class="btn btn-donate" style="margin-top:20px"
-               href="https://www.paypal.com/donate/?hosted_button_id=PRUM8MUJVJ284"
-               target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 20.5 9 13H6.3c-1 0-1.6-.9-1.3-1.9L7.3 4.6A2.3 2.3 0 0 1 9.6 3h5.2c2.6 0 4.4 2 3.8 4.5l-.3 1.2a4.6 4.6 0 0 1-4.5 3.5h-2l-1 6c-.1.8-.8 1.3-1.6 1.3H8.7c-.8 0-1.4-.6-1.2-1.4Z"/></svg>
-                Donate via PayPal
-            </a>
-            <div class="donate-note">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                Secure payment via PayPal
-            </div>
-        </div>
     </main>
 
 </div>
@@ -1827,7 +885,10 @@ footer p {
     <div class="footer-logo">❄ FROST CLIENT</div>
 
     <p>© 2026 FTCloud Company. All rights reserved.</p>
-    <p>Created by JoafineCraft123 · Made in Portugal</p>
+    <p>
+        Source Code: <a href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">Discord</a> ·
+        Official Website: <a href="https://eu.frostclient.org" target="_blank" rel="noopener noreferrer">eu.frostclient.org</a>
+    </p>
     <p>Not affiliated with Mojang or Microsoft</p>
 
 </footer>
@@ -1842,43 +903,25 @@ const navLinks = document.getElementById("navLinks");
 const mobileMenu = document.getElementById("mobileMenu");
 
 function navigate(pageName) {
-
     const target = document.getElementById("page-" + pageName);
-
     if (!target) return;
 
-    pages.forEach(page => {
-        page.classList.remove("active");
-    });
-
+    pages.forEach(page => page.classList.remove("active"));
     navButtons.forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.page === pageName
-        );
+        button.classList.toggle("active", button.dataset.page === pageName);
     });
 
     target.classList.add("active");
-
     navLinks.classList.remove("open");
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-    history.pushState({page: pageName}, "", "#" + pageName);
-
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    history.pushState({ page: pageName }, "", "#" + pageName);
     observeCards();
 }
 
 navButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        navigate(button.dataset.page);
-    });
+    button.addEventListener("click", () => navigate(button.dataset.page));
 });
-
-/* BROWSER BACK/FORWARD */
 
 window.addEventListener("popstate", () => {
     const page = location.hash.replace("#", "") || "home";
@@ -1886,25 +929,21 @@ window.addEventListener("popstate", () => {
 });
 
 function navigateWithoutHistory(pageName) {
-
     const target = document.getElementById("page-" + pageName);
-
-    if (!target) return;
+    if (!target) {
+        navigateWithoutHistory("home");
+        return;
+    }
 
     pages.forEach(page => page.classList.remove("active"));
-
     navButtons.forEach(button => {
         button.classList.toggle("active", button.dataset.page === pageName);
     });
 
     target.classList.add("active");
-
     window.scrollTo(0, 0);
-
     observeCards();
 }
-
-/* INITIAL PAGE */
 
 const initialPage = location.hash.replace("#", "") || "home";
 navigateWithoutHistory(initialPage);
@@ -1915,8 +954,6 @@ mobileMenu.addEventListener("click", () => {
     navLinks.classList.toggle("open");
 });
 
-/* FIX: clicking a nav link on mobile left the menu open since it only
-   closed via navigate(); clicks outside the open mobile menu now close it too. */
 document.addEventListener("click", (e) => {
     if (!navLinks.classList.contains("open")) return;
     if (navLinks.contains(e.target) || mobileMenu.contains(e.target)) return;
@@ -1926,42 +963,29 @@ document.addEventListener("click", (e) => {
 /* PARTICLES */
 
 const particles = document.getElementById("particles");
-
 for (let i = 0; i < 45; i++) {
-
     const particle = document.createElement("span");
-
     particle.className = "particle";
-
     particle.style.left = Math.random() * 100 + "%";
     particle.style.animationDuration = (7 + Math.random() * 13) + "s";
     particle.style.animationDelay = (Math.random() * 12) + "s";
-
     particles.appendChild(particle);
 }
 
 /* CARD REVEAL */
 
 let cardObserver;
-
 function observeCards() {
-
     if (cardObserver) cardObserver.disconnect();
 
     cardObserver = new IntersectionObserver(entries => {
-
         entries.forEach(entry => {
-
             if (entry.isIntersecting) {
                 entry.target.classList.add("visible");
                 cardObserver.unobserve(entry.target);
             }
-
         });
-
-    }, {
-        threshold: 0.1
-    });
+    }, { threshold: 0.1 });
 
     document.querySelectorAll(".page.active .card").forEach(card => {
         card.classList.remove("visible");
@@ -1970,51 +994,6 @@ function observeCards() {
 }
 
 observeCards();
-
-/* LIVE STATUS STATS (fetched client-side, no server needed) */
-
-(() => {
-    const nodes = {
-        downloads: document.querySelector('[data-live-stat="downloads"]'),
-        online: document.querySelector('[data-live-stat="online"]'),
-        members: document.querySelector('[data-live-stat="members"]')
-    };
-    if (!nodes.downloads && !nodes.online && !nodes.members) return;
-
-    const fmt = n => Number(n).toLocaleString('en-US');
-    const safeJson = async (url) => {
-        const res = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' });
-        if (!res.ok) throw new Error('Unavailable');
-        return res.json();
-    };
-
-    (async () => {
-        try {
-            const release = await safeJson('https://api.github.com/repos/joafine-sudo/frostapp/releases/tags/minecraft');
-            if (Array.isArray(release.assets)) {
-                const total = release.assets.reduce((acc, a) => acc + Math.max(0, Number(a.download_count) || 0), 0);
-                if (nodes.downloads) nodes.downloads.textContent = fmt(total);
-            }
-        } catch (_) {}
-
-        const guildId = '1467758501261611136';
-        const inviteCode = 'We6xFMA8uY';
-        let online = null, members = null;
-        try {
-            const widget = await safeJson('https://discord.com/api/guilds/' + guildId + '/widget.json');
-            if (widget && Number.isFinite(Number(widget.presence_count))) online = Number(widget.presence_count);
-        } catch (_) {}
-        try {
-            const invite = await safeJson('https://discord.com/api/v10/invites/' + inviteCode + '?with_counts=true');
-            if (String(invite?.guild?.id || '') === guildId) {
-                if (online === null && Number.isFinite(Number(invite.approximate_presence_count))) online = Number(invite.approximate_presence_count);
-                if (Number.isFinite(Number(invite.approximate_member_count))) members = Number(invite.approximate_member_count);
-            }
-        } catch (_) {}
-        if (nodes.online && online !== null) nodes.online.textContent = fmt(online);
-        if (nodes.members && members !== null) nodes.members.textContent = fmt(members);
-    })();
-})();
 
 </script>
 
